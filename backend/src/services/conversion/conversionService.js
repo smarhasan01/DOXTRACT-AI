@@ -155,6 +155,7 @@ async function compressPdf(inputPath, level = 'ebook') {
 }
 
 module.exports = {
+  isBinaryAvailable,
   wordToPdf,
   pdfToWord,
   compressPdf,

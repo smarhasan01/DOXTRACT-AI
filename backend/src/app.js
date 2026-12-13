@@ -7,6 +7,7 @@ const env = require('./config/env');
 const { errorHandler } = require('./utils/errors');
 const { authenticate } = require('./middleware/auth');
 const toolsController = require('./controllers/toolsController');
+const { isBinaryAvailable } = require('./services/conversion/conversionService');
 
 const authRoutes = require('./routes/authRoutes');
 const profileRoutes = require('./routes/profileRoutes');
@@ -44,12 +45,17 @@ const apiLimiter = rateLimit({
 
 app.use('/api', apiLimiter);
 
-app.get('/api/health', (req, res) => {
+app.get('/api/health', async (req, res) => {
+  const [libreoffice, ghostscript] = await Promise.all([
+    isBinaryAvailable(env.libreOfficePath),
+    isBinaryAvailable(env.ghostscriptPath),
+  ]);
   res.status(200).json({
     success: true,
     data: {
       service: 'doxtract-ai-backend',
       status: 'ok',
+      capabilities: { libreoffice, ghostscript },
       timestamp: new Date().toISOString(),
     },
   });

@@ -2,6 +2,7 @@ const fs = require('fs');
 const path = require('path');
 const { v4: uuidv4 } = require('uuid');
 const env = require('../../config/env');
+const { getSupabaseClient } = require('../../config/supabase');
 
 function ensureStorageDirs() {
   fs.mkdirSync(env.privateStorageDir, { recursive: true });
@@ -18,39 +19,90 @@ function resolvePrivatePath(storageKey) {
   return path.join(env.privateStorageDir, safeKey);
 }
 
-async function saveBufferToPrivateStorage(buffer, ext) {
-  ensureStorageDirs();
+function isSupabaseEnabled() {
+  return env.storageDriver === 'supabase' && Boolean(getSupabaseClient());
+}
+
+async function saveBufferToPrivateStorage(buffer, ext, contentType = 'application/octet-stream') {
   const storageKey = generateStorageKey(ext);
+
+  if (isSupabaseEnabled()) {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase.storage
+      .from(env.supabaseBucket)
+      .upload(storageKey, buffer, { contentType, upsert: false });
+
+    if (error) {
+      throw new Error(`Supabase upload failed: ${error.message}`);
+    }
+    return {
+      storageKey,
+      fullPath: null,
+      size: buffer.length,
+      driver: 'supabase',
+    };
+  }
+
+  ensureStorageDirs();
   const fullPath = resolvePrivatePath(storageKey);
   await fs.promises.writeFile(fullPath, buffer);
   return {
     storageKey,
     fullPath,
     size: buffer.length,
+    driver: 'local',
   };
 }
 
-async function moveTempFileToPrivateStorage(tempFilePath, ext) {
-  ensureStorageDirs();
-  const storageKey = generateStorageKey(ext);
-  const fullPath = resolvePrivatePath(storageKey);
-  await fs.promises.copyFile(tempFilePath, fullPath);
+async function moveTempFileToPrivateStorage(tempFilePath, ext, contentType = 'application/octet-stream') {
+  const buffer = await fs.promises.readFile(tempFilePath);
+  const result = await saveBufferToPrivateStorage(buffer, ext, contentType);
   await safeUnlink(tempFilePath);
-  const stat = await fs.promises.stat(fullPath);
-  return {
-    storageKey,
-    fullPath,
-    size: stat.size,
-  };
+  return result;
 }
 
 async function readPrivateFile(storageKey) {
+  if (isSupabaseEnabled()) {
+    const supabase = getSupabaseClient();
+    const { data, error } = await supabase.storage.from(env.supabaseBucket).download(storageKey);
+    if (error) {
+      throw new Error(`Supabase download failed: ${error.message}`);
+    }
+    const arrayBuffer = await data.arrayBuffer();
+    return Buffer.from(arrayBuffer);
+  }
+
   const fullPath = resolvePrivatePath(storageKey);
   return fs.promises.readFile(fullPath);
 }
 
+async function getSignedDownloadUrl(storageKey, expiresInSeconds = 300) {
+  if (!isSupabaseEnabled()) {
+    return null;
+  }
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase.storage
+    .from(env.supabaseBucket)
+    .createSignedUrl(storageKey, expiresInSeconds);
+
+  if (error) {
+    throw new Error(`Supabase signed URL failed: ${error.message}`);
+  }
+  return data.signedUrl;
+}
+
 async function deletePrivateFile(storageKey) {
   if (!storageKey) return;
+
+  if (isSupabaseEnabled()) {
+    const supabase = getSupabaseClient();
+    const { error } = await supabase.storage.from(env.supabaseBucket).remove([storageKey]);
+    if (error) {
+      console.warn('Supabase delete warning:', error.message);
+    }
+    return;
+  }
+
   const fullPath = resolvePrivatePath(storageKey);
   await safeUnlink(fullPath);
 }
@@ -70,9 +122,11 @@ module.exports = {
   ensureStorageDirs,
   generateStorageKey,
   resolvePrivatePath,
+  isSupabaseEnabled,
   saveBufferToPrivateStorage,
   moveTempFileToPrivateStorage,
   readPrivateFile,
+  getSignedDownloadUrl,
   deletePrivateFile,
   safeUnlink,
 };

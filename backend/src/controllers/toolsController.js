@@ -4,7 +4,7 @@ const ProcessedFile = require('../models/ProcessedFile');
 const { checkAndIncrementUsage } = require('../services/usage/usageService');
 const { mergePdfs, splitPdf } = require('../services/pdf/pdfService');
 const { wordToPdf, pdfToWord, compressPdf } = require('../services/conversion/conversionService');
-const { safeUnlink, resolvePrivatePath } = require('../services/storage/storageService');
+const { safeUnlink, resolvePrivatePath, isSupabaseEnabled, getSignedDownloadUrl } = require('../services/storage/storageService');
 const { AppError } = require('../utils/errors');
 
 async function cleanupFiles(files) {
@@ -202,6 +202,11 @@ async function downloadProcessedFile(req, res, next) {
     }
     if (file.expiresAt && file.expiresAt < new Date()) {
       return next(new AppError('This download link has expired.', 410, 'FILE_EXPIRED'));
+    }
+
+    if (isSupabaseEnabled()) {
+      const signedUrl = await getSignedDownloadUrl(file.storageKey, 300);
+      return res.redirect(signedUrl);
     }
 
     const fullPath = resolvePrivatePath(file.storageKey);

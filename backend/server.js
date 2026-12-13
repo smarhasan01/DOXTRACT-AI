@@ -1,7 +1,7 @@
-const env = require('./config/env');
-const { connectDatabase } = require('./config/db');
-const { ensureStorageDirs } = require('./services/storage/storageService');
-const app = require('./app');
+const env = require('./src/config/env');
+const { connectDatabase } = require('./src/config/db');
+const { ensureStorageDirs } = require('./src/services/storage/storageService');
+const app = require('./src/app');
 
 async function startServer() {
   ensureStorageDirs();

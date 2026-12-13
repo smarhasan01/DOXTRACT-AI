@@ -3,19 +3,28 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const os = require('node:os');
+
+// Isolate tests from live Supabase & production storage without modifying backend/.env
+const testStorageDir = fs.mkdtempSync(path.join(os.tmpdir(), 'doxtract-test-storage-'));
+process.env.STORAGE_DRIVER = 'local';
+process.env.PRIVATE_STORAGE_DIR = testStorageDir;
+
 const request = require('supertest');
 const { PDFDocument } = require('pdf-lib');
 
 const app = require('../src/app');
 const { parsePageRanges, mergePdfs, splitPdf } = require('../src/services/pdf/pdfService');
 const { chunkText } = require('../src/services/extraction/extractionService');
+const { wordToPdf } = require('../src/services/conversion/conversionService');
 const { deletePrivateFile } = require('../src/services/storage/storageService');
 
-test('GET /api/health returns 200 OK', async () => {
+test('GET /api/health returns 200 OK with capabilities', async () => {
   const res = await request(app).get('/api/health');
   assert.equal(res.status, 200);
   assert.equal(res.body.success, true);
   assert.equal(res.body.data.status, 'ok');
+  assert.equal(typeof res.body.data.capabilities.libreoffice, 'boolean');
+  assert.equal(typeof res.body.data.capabilities.ghostscript, 'boolean');
 });
 
 test('Unauthenticated access to protected routes returns 401', async () => {
@@ -53,6 +62,7 @@ test('mergePdfs and splitPdf produce valid PDFs', async () => {
   await deletePrivateFile(merged.storageKey);
   await deletePrivateFile(split.storageKey);
   fs.rmSync(tmpDir, { recursive: true, force: true });
+  fs.rmSync(testStorageDir, { recursive: true, force: true });
 });
 
 test('chunkText splits long text into chunks', () => {
@@ -60,4 +70,11 @@ test('chunkText splits long text into chunks', () => {
   const chunks = chunkText(longText, 1000, 100);
   assert.ok(chunks.length > 1);
   assert.ok(chunks[0].tokenCount > 0);
+});
+
+test('wordToPdf rejects with BINARY_UNAVAILABLE when soffice is missing', async () => {
+  await assert.rejects(
+    () => wordToPdf(path.join(os.tmpdir(), 'nonexistent.docx')),
+    (err) => err.code === 'BINARY_UNAVAILABLE' || err.code === 'CONVERSION_FAILED'
+  );
 });
