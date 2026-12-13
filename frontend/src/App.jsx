@@ -9,6 +9,7 @@ import ToolsPage from './pages/Tools/ToolsPage';
 import ToolWorkspacePage from './pages/Tools/ToolWorkspacePage';
 import AIAssistantPage from './pages/AI/AIAssistantPage';
 import PricingPage from './pages/Pricing/PricingPage';
+import ArchitecturePage from './pages/Architecture/ArchitecturePage';
 import LoginPage from './pages/Auth/LoginPage';
 import RegisterPage from './pages/Auth/RegisterPage';
 import ForgotPasswordPage from './pages/Auth/ForgotPasswordPage';
@@ -35,6 +36,7 @@ export default function App() {
             <Route path="/tools/compress" element={<ToolWorkspacePage toolKey="compress" />} />
             <Route path="/ai" element={<AIAssistantPage />} />
             <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/architecture" element={<ArchitecturePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/forgot-password" element={<ForgotPasswordPage />} />

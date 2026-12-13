@@ -129,6 +129,7 @@ export default function PublicLayout() {
             <Link to="/tools" className="hover:text-ink">Tools</Link>
             <Link to="/ai" className="hover:text-ink">AI Assistant</Link>
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
+            <Link to="/architecture" className="hover:text-ink">Architecture</Link>
           </div>
         </div>
       </footer>
