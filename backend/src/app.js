@@ -20,9 +20,19 @@ const adminRoutes = require('./routes/adminRoutes');
 const app = express();
 
 app.use(helmet());
+const allowedOrigins = env.frontendUrl
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 app.use(
   cors({
-    origin: env.frontendUrl,
+    origin: (origin, callback) => {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
     credentials: true,
   })
 );
