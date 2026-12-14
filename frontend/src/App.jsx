@@ -7,6 +7,9 @@ import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/Home/HomePage';
 import ToolsPage from './pages/Tools/ToolsPage';
 import ToolWorkspacePage from './pages/Tools/ToolWorkspacePage';
+import DynamicToolPage from './pages/Tools/DynamicToolPage';
+import AboutPage from './pages/Public/AboutPage';
+import ContactPage from './pages/Public/ContactPage';
 import AIAssistantPage from './pages/AI/AIAssistantPage';
 import PricingPage from './pages/Pricing/PricingPage';
 import ArchitecturePage from './pages/Architecture/ArchitecturePage';
@@ -34,6 +37,9 @@ export default function App() {
             <Route path="/tools/merge" element={<ToolWorkspacePage toolKey="merge" />} />
             <Route path="/tools/split" element={<ToolWorkspacePage toolKey="split" />} />
             <Route path="/tools/compress" element={<ToolWorkspacePage toolKey="compress" />} />
+            <Route path="/tools/:toolId" element={<DynamicToolPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/ai" element={<AIAssistantPage />} />
             <Route path="/pricing" element={<PricingPage />} />
             <Route path="/architecture" element={<ArchitecturePage />} />

@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
-import { FileText, Merge, Scissors, Minimize2, Sparkles, ArrowRight, Check } from 'lucide-react';
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { FileText, Merge, Scissors, Minimize2, Sparkles, ArrowRight, Check, Search } from 'lucide-react';
 
 const POPULAR_TOOLS = [
   { to: '/tools/word-to-pdf', name: 'Word to PDF', desc: 'Convert DOCX files into clean PDFs.', icon: FileText },
@@ -10,6 +11,14 @@ const POPULAR_TOOLS = [
 ];
 
 export default function HomePage() {
+  const [search, setSearch] = useState('');
+  const navigate = useNavigate();
+
+  function handleSearch(e) {
+    e.preventDefault();
+    navigate(`/tools${search.trim() ? `?q=${encodeURIComponent(search.trim())}` : ''}`);
+  }
+
   return (
     <div>
       {/* Hero */}
@@ -23,6 +32,21 @@ export default function HomePage() {
         <p className="mt-4 text-base sm:text-lg text-muted max-w-2xl mx-auto">
           Convert, merge, split, and compress PDFs—or summarize, chat, and extract structured data using AI. Simple to use, powerful behind the scenes.
         </p>
+        <form onSubmit={handleSearch} className="mt-6 max-w-lg mx-auto flex gap-2">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 text-muted absolute left-3 top-3" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search 350+ tools (e.g. Merge PDF, AI Presentation)..."
+              className="w-full pl-9 pr-3 py-2.5 border border-line rounded-lg text-sm bg-surface focus:outline-none focus:border-navy"
+            />
+          </div>
+          <button type="submit" className="px-4 py-2.5 rounded-lg bg-navy text-white text-sm font-medium">
+            Search
+          </button>
+        </form>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
           <Link
             to="/register"
