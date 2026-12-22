@@ -32,18 +32,21 @@ export default function HomePage() {
         <p className="mt-4 text-base sm:text-lg text-muted max-w-2xl mx-auto">
           Convert, merge, split, and compress PDFs—or summarize, chat, and extract structured data using AI. Simple to use, powerful behind the scenes.
         </p>
-        <form onSubmit={handleSearch} className="mt-6 max-w-lg mx-auto flex gap-2">
+        <form onSubmit={handleSearch} className="mt-7 max-w-lg mx-auto flex gap-2">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-muted absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-muted absolute left-3.5 top-3.5" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search 350+ tools (e.g. Merge PDF, AI Presentation)..."
-              className="w-full pl-9 pr-3 py-2.5 border border-line rounded-lg text-sm bg-surface focus:outline-none focus:border-navy"
+              placeholder="Search document & AI tools (e.g. Merge PDF, Word to PDF)..."
+              className="w-full pl-10 pr-3 py-2.5 border border-line rounded-xl text-sm bg-surface shadow-sm focus:outline-none focus:border-navy transition-colors"
             />
           </div>
-          <button type="submit" className="px-4 py-2.5 rounded-lg bg-navy text-white text-sm font-medium">
+          <button
+            type="submit"
+            className="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 transition-colors"
+          >
             Search
           </button>
         </form>
@@ -73,7 +76,7 @@ export default function HomePage() {
               <Link
                 key={tool.to}
                 to={tool.to}
-                className="bg-surface border border-line rounded-xl p-5 hover:border-navy/40 transition-colors"
+                className="bg-surface border border-line rounded-xl p-5 shadow-sm hover:shadow-md hover:border-navy/40 transition-all"
               >
                 <Icon className="w-6 h-6 text-navy mb-3" />
                 <h3 className="font-semibold text-ink">{tool.name}</h3>
@@ -83,7 +86,7 @@ export default function HomePage() {
           })}
           <Link
             to="/ai"
-            className="bg-surface border border-ai/30 rounded-xl p-5 hover:border-ai transition-colors"
+            className="bg-surface border border-ai/30 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-ai transition-all"
           >
             <Sparkles className="w-6 h-6 text-ai mb-3" />
             <h3 className="font-semibold text-ink">AI Document Assistant</h3>
