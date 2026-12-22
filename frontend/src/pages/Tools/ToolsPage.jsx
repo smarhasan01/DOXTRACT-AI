@@ -40,7 +40,7 @@ export default function ToolsPage() {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-navy">All Doxtract AI Tools ({TOOL_CATALOGUE.length})</h1>
           <p className="text-sm text-muted mt-1">
-            Browse all 15 categories. Search by tool name or Tool ID (e.g. PDF-002, PPT-011).
+            Browse all 10 active categories. Search by tool name or Tool ID (e.g. PDF-002, PPT-011).
           </p>
         </div>
         <div className="text-xs text-muted">
@@ -67,7 +67,7 @@ export default function ToolsPage() {
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="w-full px-3 py-2 border border-line rounded-lg text-sm bg-surface"
           >
-            <option value="ALL">All 15 Categories</option>
+            <option value="ALL">All 10 Categories</option>
             {CATEGORIES.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.code}. {c.name}

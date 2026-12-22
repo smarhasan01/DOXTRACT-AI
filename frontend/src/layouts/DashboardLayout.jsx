@@ -32,9 +32,7 @@ export default function DashboardLayout() {
     { to: '/profile', label: 'Profile', icon: User },
   ];
 
-  if (user?.role === 'admin') {
-    items.push({ to: '/admin', label: 'Admin', icon: Shield });
-  }
+  // Admin Panel UI excluded from current 127-tool MVP
 
   function handleLogout() {
     logout();

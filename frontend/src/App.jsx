@@ -59,12 +59,7 @@ export default function App() {
             </Route>
           </Route>
 
-          {/* Admin Routes */}
-          <Route element={<ProtectedRoute requireAdmin />}>
-            <Route element={<DashboardLayout />}>
-              <Route path="/admin" element={<AdminDashboardPage />} />
-            </Route>
-          </Route>
+          {/* Admin Panel UI excluded from current 127-tool MVP */}
         </Routes>
       </BrowserRouter>
     </AuthProvider>
