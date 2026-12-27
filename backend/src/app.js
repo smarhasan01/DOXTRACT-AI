@@ -20,10 +20,20 @@ const adminRoutes = require('./routes/adminRoutes');
 const app = express();
 
 app.use(helmet());
-const allowedOrigins = env.frontendUrl
-  .split(',')
-  .map((o) => o.trim().replace(/\/+$/, ''))
-  .filter(Boolean);
+const DEFAULT_PROD_ORIGINS = [
+  'https://doxtractai.vercel.app',
+  'https://frontend-hasan-93a4.vercel.app',
+];
+
+const allowedOrigins = Array.from(
+  new Set([
+    ...DEFAULT_PROD_ORIGINS,
+    ...env.frontendUrl
+      .split(',')
+      .map((o) => o.trim().replace(/\/+$/, ''))
+      .filter(Boolean),
+  ])
+);
 
 app.use(
   cors({
