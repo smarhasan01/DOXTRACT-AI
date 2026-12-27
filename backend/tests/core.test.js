@@ -17,6 +17,7 @@ const { parsePageRanges, mergePdfs, splitPdf } = require('../src/services/pdf/pd
 const { chunkText } = require('../src/services/extraction/extractionService');
 const { wordToPdf } = require('../src/services/conversion/conversionService');
 const { deletePrivateFile } = require('../src/services/storage/storageService');
+const env = require('../src/config/env');
 
 test('GET /api/health returns 200 OK with capabilities', async () => {
   const res = await request(app).get('/api/health');
@@ -77,4 +78,21 @@ test('wordToPdf rejects with BINARY_UNAVAILABLE when soffice is missing', async 
     () => wordToPdf(path.join(os.tmpdir(), 'nonexistent.docx')),
     (err) => err.code === 'BINARY_UNAVAILABLE' || err.code === 'CONVERSION_FAILED'
   );
+});
+
+test('Free Plan 3/day limits updated to 5/day and Premium unchanged', () => {
+  const free = env.PLAN_LIMITS.free.dailyLimits;
+  assert.equal(free.word_to_pdf, 5);
+  assert.equal(free.pdf_to_word, 5);
+  assert.equal(free.merge_pdf, 5);
+  assert.equal(free.split_pdf, 5);
+  assert.equal(free.compress_pdf, 5);
+  assert.equal(free.ai_summarize, 5);
+  assert.equal(free.ai_key_points, 5);
+  assert.equal(free.ai_chat, 5);
+  assert.equal(free.ai_extract, 2);
+
+  const prem = env.PLAN_LIMITS.premium.dailyLimits;
+  assert.equal(prem.merge_pdf, 100);
+  assert.equal(prem.ai_chat, 200);
 });

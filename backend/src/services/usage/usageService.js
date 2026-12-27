@@ -16,6 +16,24 @@ async function getOrCreateTodayUsage(userId) {
   return usage;
 }
 
+async function assertWithinUsageLimit({ userId, plan = 'free', toolKey }) {
+  const limits = env.PLAN_LIMITS[plan] || env.PLAN_LIMITS.free;
+  const dailyLimit = limits.dailyLimits[toolKey];
+  if (dailyLimit === undefined) {
+    throw new AppError(`Unknown usage key: ${toolKey}`, 400, 'INVALID_TOOL_KEY');
+  }
+  const usage = await getOrCreateTodayUsage(userId);
+  const current = usage.perToolUsage?.[toolKey] || 0;
+  if (current >= dailyLimit) {
+    throw new AppError(
+      `Daily limit reached for ${toolKey.replace(/_/g, ' ')} on the ${plan} plan (${dailyLimit}/day).`,
+      429,
+      'USAGE_LIMIT_EXCEEDED'
+    );
+  }
+  return { current, dailyLimit };
+}
+
 async function checkAndIncrementUsage({ userId, plan = 'free', toolKey, fileSize = 0, isAi = false }) {
   const limits = env.PLAN_LIMITS[plan] || env.PLAN_LIMITS.free;
   const dailyLimit = limits.dailyLimits[toolKey];
@@ -95,6 +113,7 @@ async function getUsageSummary(userId, plan = 'free') {
 module.exports = {
   getTodayDateString,
   getOrCreateTodayUsage,
+  assertWithinUsageLimit,
   checkAndIncrementUsage,
   getUsageSummary,
 };

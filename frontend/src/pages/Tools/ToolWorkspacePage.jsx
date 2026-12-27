@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, AlertCircle, Download, Loader2 } from 'lucide-react';
 import FileDropzone, { formatBytes } from '../../components/FileDropzone';
@@ -64,8 +64,24 @@ export default function ToolWorkspacePage({ toolKey }) {
   const [status, setStatus] = useState('idle'); // idle | processing | success | error
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
+  const [usageInfo, setUsageInfo] = useState(null);
 
   const maxSizeLabel = user?.plan === 'premium' ? '50 MB' : '10 MB';
+  const usageKey = toolKey.replace(/-/g, '_') + (toolKey === 'merge' || toolKey === 'split' || toolKey === 'compress' ? '_pdf' : '');
+
+  async function refreshUsage() {
+    if (!user) return;
+    try {
+      const res = await api.get('/usage');
+      setUsageInfo(res.data.data);
+    } catch {
+      // ignore
+    }
+  }
+
+  useEffect(() => {
+    refreshUsage();
+  }, [user]);
 
   async function handleProcess() {
     if (!files.length) return;
@@ -88,6 +104,7 @@ export default function ToolWorkspacePage({ toolKey }) {
       });
       setResult(res.data.data);
       setStatus('success');
+      await refreshUsage();
     } catch (err) {
       setError(err.message);
       setStatus('error');
@@ -110,6 +127,18 @@ export default function ToolWorkspacePage({ toolKey }) {
           <Link to="/login" className="px-4 py-2 rounded-lg bg-navy text-white text-xs font-medium shrink-0">
             Login
           </Link>
+        </div>
+      )}
+
+      {user && usageInfo?.dailyLimits?.[usageKey] !== undefined && (
+        <div className="bg-surface border border-line rounded-xl px-4 py-2.5 text-xs text-muted flex items-center justify-between">
+          <span>Daily Limit ({usageInfo.plan} plan): <strong className="text-ink">{usageInfo.dailyLimits[usageKey]}/day</strong></span>
+          <span>
+            Remaining today:{' '}
+            <strong className="text-navy">
+              {Math.max(0, usageInfo.dailyLimits[usageKey] - (usageInfo.perToolUsage?.[usageKey] || 0))}
+            </strong>
+          </span>
         </div>
       )}
 

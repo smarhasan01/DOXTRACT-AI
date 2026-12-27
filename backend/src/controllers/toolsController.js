@@ -1,7 +1,7 @@
 const path = require('path');
 const ProcessingHistory = require('../models/ProcessingHistory');
 const ProcessedFile = require('../models/ProcessedFile');
-const { checkAndIncrementUsage } = require('../services/usage/usageService');
+const { assertWithinUsageLimit, checkAndIncrementUsage } = require('../services/usage/usageService');
 const { mergePdfs, splitPdf } = require('../services/pdf/pdfService');
 const { wordToPdf, pdfToWord, compressPdf } = require('../services/conversion/conversionService');
 const { safeUnlink, resolvePrivatePath, isSupabaseEnabled, getSignedDownloadUrl } = require('../services/storage/storageService');
@@ -16,12 +16,10 @@ async function runToolOperation({ req, res, next, processingType, originalFilena
   const files = req.files || (req.file ? [req.file] : []);
 
   try {
-    await checkAndIncrementUsage({
+    await assertWithinUsageLimit({
       userId: req.user._id,
       plan: req.userPlan,
       toolKey: processingType,
-      fileSize: totalSize,
-      isAi: false,
     });
 
     history = await ProcessingHistory.create({
@@ -57,6 +55,15 @@ async function runToolOperation({ req, res, next, processingType, originalFilena
       ...(result.note ? { note: result.note } : {}),
     };
     await history.save();
+
+    // Deduct usage only after processing & storage succeed
+    await checkAndIncrementUsage({
+      userId: req.user._id,
+      plan: req.userPlan,
+      toolKey: processingType,
+      fileSize: totalSize,
+      isAi: false,
+    });
 
     res.status(200).json({
       success: true,

@@ -2,7 +2,7 @@ const AIDocument = require('../models/AIDocument');
 const AIConversation = require('../models/AIConversation');
 const AIMessage = require('../models/AIMessage');
 const aiService = require('../services/ai/aiService');
-const { checkAndIncrementUsage } = require('../services/usage/usageService');
+const { assertWithinUsageLimit, checkAndIncrementUsage } = require('../services/usage/usageService');
 const { AppError } = require('../utils/errors');
 
 async function verifyDocumentOwnership(documentId, userId) {
@@ -20,14 +20,19 @@ async function summarize(req, res, next) {
   try {
     const { documentId, mode = 'short' } = req.body;
     await verifyDocumentOwnership(documentId, req.user._id);
+    await assertWithinUsageLimit({
+      userId: req.user._id,
+      plan: req.userPlan,
+      toolKey: 'ai_summarize',
+    });
+
+    const summary = await aiService.summarizeDocument(documentId, mode);
     await checkAndIncrementUsage({
       userId: req.user._id,
       plan: req.userPlan,
       toolKey: 'ai_summarize',
       isAi: true,
     });
-
-    const summary = await aiService.summarizeDocument(documentId, mode);
     res.status(200).json({ success: true, data: { summary, mode } });
   } catch (err) {
     next(err);
@@ -39,11 +44,10 @@ async function chat(req, res, next) {
     const { documentId, question, conversationId } = req.body;
     const doc = await verifyDocumentOwnership(documentId, req.user._id);
 
-    await checkAndIncrementUsage({
+    await assertWithinUsageLimit({
       userId: req.user._id,
       plan: req.userPlan,
       toolKey: 'ai_chat',
-      isAi: true,
     });
 
     let conversation;
@@ -66,6 +70,13 @@ async function chat(req, res, next) {
       { conversationId: conversation._id, role: 'assistant', content: answer, messageType: 'chat' },
     ]);
 
+    await checkAndIncrementUsage({
+      userId: req.user._id,
+      plan: req.userPlan,
+      toolKey: 'ai_chat',
+      isAi: true,
+    });
+
     res.status(200).json({
       success: true,
       data: {
@@ -82,14 +93,19 @@ async function keyPoints(req, res, next) {
   try {
     const { documentId } = req.body;
     await verifyDocumentOwnership(documentId, req.user._id);
+    await assertWithinUsageLimit({
+      userId: req.user._id,
+      plan: req.userPlan,
+      toolKey: 'ai_key_points',
+    });
+
+    const keyPointsText = await aiService.generateKeyPoints(documentId);
     await checkAndIncrementUsage({
       userId: req.user._id,
       plan: req.userPlan,
       toolKey: 'ai_key_points',
       isAi: true,
     });
-
-    const keyPointsText = await aiService.generateKeyPoints(documentId);
     res.status(200).json({ success: true, data: { keyPoints: keyPointsText } });
   } catch (err) {
     next(err);
@@ -100,14 +116,19 @@ async function extract(req, res, next) {
   try {
     const { documentId, fields } = req.body;
     await verifyDocumentOwnership(documentId, req.user._id);
+    await assertWithinUsageLimit({
+      userId: req.user._id,
+      plan: req.userPlan,
+      toolKey: 'ai_extract',
+    });
+
+    const extracted = await aiService.extractStructuredData(documentId, fields);
     await checkAndIncrementUsage({
       userId: req.user._id,
       plan: req.userPlan,
       toolKey: 'ai_extract',
       isAi: true,
     });
-
-    const extracted = await aiService.extractStructuredData(documentId, fields);
     res.status(200).json({ success: true, data: { extracted } });
   } catch (err) {
     next(err);
