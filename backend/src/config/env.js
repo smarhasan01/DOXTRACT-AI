@@ -44,7 +44,7 @@ module.exports = {
   jwtSecret: process.env.JWT_SECRET || 'dev-only-insecure-secret-change-in-prod',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
   geminiApiKey: process.env.GEMINI_API_KEY || '',
-  geminiModel: process.env.GEMINI_MODEL || 'gemini-2.5-flash',
+  geminiModel: process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
   storageDriver: process.env.STORAGE_DRIVER || 'local',
   supabaseUrl: process.env.SUPABASE_URL || '',
   supabaseSecretKey: process.env.SUPABASE_SECRET_KEY || '',
