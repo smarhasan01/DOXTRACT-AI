@@ -17,10 +17,12 @@ export default function PublicLayout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-canvas">
-      <header className="bg-surface border-b border-line sticky top-0 z-30">
+      <header className="bg-surface/85 backdrop-blur-md border-b border-line sticky top-0 z-30">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-2 font-semibold text-navy text-lg">
-            <FileText className="w-6 h-6 text-navy" />
+          <Link to="/" className="flex items-center gap-2.5 font-bold text-navy text-lg tracking-tight">
+            <span className="w-8 h-8 rounded-lg bg-navy text-white flex items-center justify-center shadow-sm">
+              <FileText className="w-4 h-4" />
+            </span>
             <span>Doxtract AI</span>
           </Link>
 
@@ -53,7 +55,7 @@ export default function PublicLayout() {
                 </Link>
                 <Link
                   to="/register"
-                  className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors"
+                  className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 active:scale-[0.98] transition-all"
                 >
                   Get Started
                 </Link>

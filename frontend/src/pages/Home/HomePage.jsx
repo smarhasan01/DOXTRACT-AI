@@ -1,13 +1,39 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { FileText, Merge, Scissors, Minimize2, Sparkles, ArrowRight, Check, Search } from 'lucide-react';
+import {
+  FileText,
+  Merge,
+  Scissors,
+  Minimize2,
+  Sparkles,
+  ArrowRight,
+  Check,
+  Search,
+  ShieldCheck,
+  Zap,
+} from 'lucide-react';
 
 const POPULAR_TOOLS = [
   { to: '/tools/word-to-pdf', name: 'Word to PDF', desc: 'Convert DOCX files into clean PDFs.', icon: FileText },
   { to: '/tools/pdf-to-word', name: 'PDF to Word', desc: 'Turn supported PDFs into editable DOCX.', icon: FileText },
-  { to: '/tools/merge', name: 'Merge PDF', desc: 'Combine multiple PDFs into one file.', icon: Merge },
-  { to: '/tools/split', name: 'Split PDF', desc: 'Extract specific pages or ranges.', icon: Scissors },
+  { to: '/tools/merge', name: 'Merge PDF', desc: 'Combine & reorder PDFs visually.', icon: Merge },
+  { to: '/tools/split', name: 'Split PDF', desc: 'Extract selected pages or ranges.', icon: Scissors },
   { to: '/tools/compress', name: 'Compress PDF', desc: 'Reduce PDF file size cleanly.', icon: Minimize2 },
+];
+
+const FAQS = [
+  {
+    q: 'Are my uploaded documents kept private?',
+    a: 'Yes. Files are stored in private storage with ownership-verified signed URLs so only you can access your documents.',
+  },
+  {
+    q: 'Can I reorder or delete pages before merging PDFs?',
+    a: 'Yes. Our interactive PDF Page Editor lets you drag-and-drop pages, rotate, duplicate, delete, and preview fullscreen.',
+  },
+  {
+    q: 'What does the Free Plan include?',
+    a: 'Free accounts include 5 daily operations for core PDF/Word tools, 5 AI summaries/chats per day, and 2 AI data extractions per day.',
+  },
 ];
 
 export default function HomePage() {
@@ -20,55 +46,88 @@ export default function HomePage() {
   }
 
   return (
-    <div>
+    <div className="overflow-hidden">
       {/* Hero */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24 text-center">
-        <span className="inline-block px-3 py-1 rounded-full bg-ai/10 text-ai text-xs font-medium mb-4">
-          Your Documents. Smarter, Simpler, Faster.
-        </span>
-        <h1 className="text-3xl sm:text-5xl font-bold text-navy tracking-tight max-w-3xl mx-auto">
-          Everything You Need to Work with Documents.
-        </h1>
-        <p className="mt-4 text-base sm:text-lg text-muted max-w-2xl mx-auto">
-          Convert, merge, split, and compress PDFs—or summarize, chat, and extract structured data using AI. Simple to use, powerful behind the scenes.
-        </p>
-        <form onSubmit={handleSearch} className="mt-7 max-w-lg mx-auto flex gap-2">
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 text-muted absolute left-3.5 top-3.5" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search document & AI tools (e.g. Merge PDF, Word to PDF)..."
-              className="w-full pl-10 pr-3 py-2.5 border border-line rounded-xl text-sm bg-surface shadow-sm focus:outline-none focus:border-navy transition-colors"
-            />
+      <section className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 sm:pt-24 sm:pb-24 text-center">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center overflow-hidden"
+        >
+          <div className="h-72 w-[42rem] rounded-full bg-gradient-to-tr from-ai/15 via-navy/10 to-blue-400/15 blur-3xl" />
+        </div>
+
+        <div className="animate-fade-in-up">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-ai/10 text-ai text-xs font-medium mb-5 border border-ai/20">
+            <Sparkles className="w-3.5 h-3.5" />
+            Your Documents. Smarter, Simpler, Faster.
+          </span>
+          <h1 className="text-3xl sm:text-5xl lg:text-6xl font-bold text-navy tracking-tight max-w-3xl mx-auto leading-[1.12]">
+            Everything You Need to Work with Documents.
+          </h1>
+          <p className="mt-5 text-base sm:text-lg text-muted max-w-2xl mx-auto leading-relaxed">
+            Convert, merge, split, and compress PDFs—or summarize, chat, and extract structured data using AI. Simple to use, powerful behind the scenes.
+          </p>
+
+          <form onSubmit={handleSearch} className="mt-8 max-w-lg mx-auto flex gap-2">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-muted absolute left-3.5 top-3.5" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search document & AI tools (e.g. Merge PDF, Word to PDF)..."
+                className="w-full pl-10 pr-3 py-2.5 border border-line rounded-xl text-sm bg-surface shadow-sm focus:outline-none focus:border-navy transition-colors"
+              />
+            </div>
+            <button
+              type="submit"
+              className="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 active:scale-[0.98] transition-all"
+            >
+              Search
+            </button>
+          </form>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+            <Link
+              to="/register"
+              className="px-6 py-3 rounded-xl bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 active:scale-[0.98] transition-all inline-flex items-center gap-2"
+            >
+              Get Started Free <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/tools"
+              className="px-6 py-3 rounded-xl bg-surface border border-line text-ink text-sm font-medium shadow-sm hover:bg-canvas active:scale-[0.98] transition-all"
+            >
+              Explore Tools
+            </Link>
           </div>
-          <button
-            type="submit"
-            className="px-5 py-2.5 rounded-xl bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 transition-colors"
-          >
-            Search
-          </button>
-        </form>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <Link
-            to="/register"
-            className="px-6 py-3 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors inline-flex items-center gap-2"
-          >
-            Get Started <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            to="/tools"
-            className="px-6 py-3 rounded-lg bg-surface border border-line text-ink text-sm font-medium hover:bg-canvas transition-colors"
-          >
-            Explore Tools
-          </Link>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs text-muted">
+            <span className="inline-flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-green-600" /> Private Signed-URL Storage
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Zap className="w-4 h-4 text-ai" /> Visual PDF Page Editor
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Sparkles className="w-4 h-4 text-navy" /> Grounded AI Assistant
+            </span>
+          </div>
         </div>
       </section>
 
       {/* Popular Tools */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <h2 className="text-2xl font-semibold text-navy mb-6">Popular Document Tools</h2>
+        <div className="flex items-end justify-between mb-6">
+          <div>
+            <h2 className="text-2xl font-semibold text-navy">Popular Document Tools</h2>
+            <p className="text-sm text-muted mt-1">Fast, reliable tools for everyday PDF and Word workflows.</p>
+          </div>
+          <Link to="/tools" className="text-sm font-medium text-navy hover:underline hidden sm:inline-flex items-center gap-1">
+            View all <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {POPULAR_TOOLS.map((tool) => {
             const Icon = tool.icon;
@@ -76,9 +135,11 @@ export default function HomePage() {
               <Link
                 key={tool.to}
                 to={tool.to}
-                className="bg-surface border border-line rounded-xl p-5 shadow-sm hover:shadow-md hover:border-navy/40 transition-all"
+                className="group bg-surface border border-line rounded-xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-navy/40 transition-all"
               >
-                <Icon className="w-6 h-6 text-navy mb-3" />
+                <div className="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-3.5 group-hover:bg-navy group-hover:text-white transition-colors">
+                  <Icon className="w-5 h-5" />
+                </div>
                 <h3 className="font-semibold text-ink">{tool.name}</h3>
                 <p className="text-sm text-muted mt-1">{tool.desc}</p>
               </Link>
@@ -86,9 +147,11 @@ export default function HomePage() {
           })}
           <Link
             to="/ai"
-            className="bg-surface border border-ai/30 rounded-xl p-5 shadow-sm hover:shadow-md hover:border-ai transition-all"
+            className="group bg-surface border border-ai/30 rounded-xl p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 hover:border-ai transition-all"
           >
-            <Sparkles className="w-6 h-6 text-ai mb-3" />
+            <div className="w-10 h-10 rounded-lg bg-ai/10 text-ai flex items-center justify-center mb-3.5 group-hover:bg-ai group-hover:text-white transition-colors">
+              <Sparkles className="w-5 h-5" />
+            </div>
             <h3 className="font-semibold text-ink">AI Document Assistant</h3>
             <p className="text-sm text-muted mt-1">Summarize, chat, and extract key data from documents.</p>
           </Link>
@@ -101,10 +164,10 @@ export default function HomePage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { step: '1. Upload', desc: 'Drag and drop your PDF or Word document securely.' },
-            { step: '2. Process', desc: 'Choose a document tool or ask the AI Assistant.' },
+            { step: '2. Process', desc: 'Reorder pages visually, convert formats, or ask the AI Assistant.' },
             { step: '3. Download', desc: 'Get your processed file or structured AI insights.' },
           ].map((item) => (
-            <div key={item.step} className="bg-surface border border-line rounded-xl p-5">
+            <div key={item.step} className="bg-surface border border-line rounded-xl p-5 shadow-sm">
               <h3 className="font-semibold text-navy">{item.step}</h3>
               <p className="text-sm text-muted mt-1">{item.desc}</p>
             </div>
@@ -116,24 +179,37 @@ export default function HomePage() {
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
         <h2 className="text-2xl font-semibold text-navy mb-6">Free vs Premium</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-surface border border-line rounded-xl p-6">
+          <div className="bg-surface border border-line rounded-xl p-6 shadow-sm">
             <h3 className="text-lg font-semibold text-ink">Free Plan</h3>
             <p className="text-sm text-muted mt-1">Great for everyday students and quick tasks.</p>
-            <ul className="mt-4 space-y-2 text-sm text-ink">
+            <ul className="mt-4 space-y-2.5 text-sm text-ink">
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Up to 10 MB file size</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 3 document operations/day per tool</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 5 document operations/day per core tool</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Daily AI summarizer, chat & extraction</li>
             </ul>
           </div>
-          <div className="bg-surface border border-navy rounded-xl p-6">
+          <div className="bg-surface border-2 border-navy rounded-xl p-6 shadow-sm">
             <h3 className="text-lg font-semibold text-navy">Premium Plan</h3>
             <p className="text-sm text-muted mt-1">Built for heavy workflows and professionals.</p>
-            <ul className="mt-4 space-y-2 text-sm text-ink">
+            <ul className="mt-4 space-y-2.5 text-sm text-ink">
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Up to 50 MB file size</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> High daily limits across all tools</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Extended AI request allowance</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+        <h2 className="text-2xl font-semibold text-navy mb-6">Frequently Asked Questions</h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {FAQS.map((item) => (
+            <div key={item.q} className="bg-surface border border-line rounded-xl p-5 shadow-sm">
+              <h3 className="font-semibold text-sm text-ink">{item.q}</h3>
+              <p className="text-xs text-muted mt-2 leading-relaxed">{item.a}</p>
+            </div>
+          ))}
         </div>
       </section>
     </div>
