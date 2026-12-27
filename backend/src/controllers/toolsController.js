@@ -124,6 +124,14 @@ async function handleMergePdf(req, res, next) {
   const files = req.files || [];
   const totalSize = files.reduce((sum, f) => sum + f.size, 0);
   const originalFilename = files.map((f) => f.originalname).join(' + ');
+  let pagePlan = null;
+  if (req.body?.pagePlan) {
+    try {
+      pagePlan = JSON.parse(req.body.pagePlan);
+    } catch {
+      return next(new AppError('Invalid pagePlan JSON.', 400, 'INVALID_PAGE_PLAN'));
+    }
+  }
   return runToolOperation({
     req,
     res,
@@ -131,7 +139,7 @@ async function handleMergePdf(req, res, next) {
     processingType: 'merge_pdf',
     originalFilename: originalFilename.slice(0, 200),
     totalSize,
-    handler: () => mergePdfs(files.map((f) => f.path)),
+    handler: () => mergePdfs(files.map((f) => f.path), pagePlan),
     outputExt: '.pdf',
     outputMime: 'application/pdf',
   });
@@ -140,6 +148,14 @@ async function handleMergePdf(req, res, next) {
 async function handleSplitPdf(req, res, next) {
   const file = req.file;
   const { pageRange } = req.body;
+  let pagePlan = null;
+  if (req.body?.pagePlan) {
+    try {
+      pagePlan = JSON.parse(req.body.pagePlan);
+    } catch {
+      return next(new AppError('Invalid pagePlan JSON.', 400, 'INVALID_PAGE_PLAN'));
+    }
+  }
   return runToolOperation({
     req,
     res,
@@ -147,7 +163,7 @@ async function handleSplitPdf(req, res, next) {
     processingType: 'split_pdf',
     originalFilename: file.originalname,
     totalSize: file.size,
-    handler: () => splitPdf(file.path, pageRange),
+    handler: () => splitPdf(file.path, pageRange, pagePlan),
     outputExt: '.pdf',
     outputMime: 'application/pdf',
   });

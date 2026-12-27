@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Sparkles, FileText, Send, Loader2, AlertCircle } from 'lucide-react';
+import { Sparkles, FileText, Send, Loader2, AlertCircle, Copy, Check } from 'lucide-react';
 import api from '../../services/api';
 import FileDropzone, { formatBytes } from '../../components/FileDropzone';
 import { useAuth } from '../../context/AuthContext';
@@ -20,6 +20,7 @@ export default function AIAssistantPage() {
   const [conversationId, setConversationId] = useState(null);
 
   const [aiResult, setAiResult] = useState(null);
+  const [copied, setCopied] = useState(false);
   const [loadingAi, setLoadingAi] = useState(false);
   const [error, setError] = useState('');
 
@@ -306,8 +307,22 @@ export default function AIAssistantPage() {
               )}
 
               {activeTab !== 'chat' && aiResult && (
-                <div className="bg-canvas border border-line rounded-xl p-4 text-sm text-ink whitespace-pre-wrap overflow-x-auto">
-                  {aiResult}
+                <div className="bg-canvas border border-line rounded-xl p-4 space-y-2">
+                  <div className="flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText(aiResult);
+                        setCopied(true);
+                        setTimeout(() => setCopied(false), 1500);
+                      }}
+                      className="px-2.5 py-1 rounded-md border border-line bg-surface text-xs font-medium text-ink hover:bg-canvas inline-flex items-center gap-1"
+                    >
+                      {copied ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+                      {copied ? 'Copied' : 'Copy Result'}
+                    </button>
+                  </div>
+                  <div className="text-sm text-ink whitespace-pre-wrap overflow-x-auto">{aiResult}</div>
                 </div>
               )}
 

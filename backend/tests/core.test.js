@@ -60,8 +60,22 @@ test('mergePdfs and splitPdf produce valid PDFs', async () => {
   assert.equal(split.totalPages, 3);
   assert.equal(split.extractedPages, 2);
 
+  // Test pagePlan reordering & rotation
+  const plannedMerge = await mergePdfs(
+    [pdf1Path, pdf2Path],
+    [
+      { fileIndex: 1, pageIndex: 1, rotation: 90 },
+      { fileIndex: 0, pageIndex: 0, rotation: 0 },
+      { fileIndex: 1, pageIndex: 0, rotation: 180 },
+    ]
+  );
+  const plannedDoc = await PDFDocument.load(fs.readFileSync(plannedMerge.fullPath));
+  assert.equal(plannedDoc.getPageCount(), 3);
+  assert.equal(plannedDoc.getPage(0).getRotation().angle, 90);
+
   await deletePrivateFile(merged.storageKey);
   await deletePrivateFile(split.storageKey);
+  await deletePrivateFile(plannedMerge.storageKey);
   fs.rmSync(tmpDir, { recursive: true, force: true });
   fs.rmSync(testStorageDir, { recursive: true, force: true });
 });

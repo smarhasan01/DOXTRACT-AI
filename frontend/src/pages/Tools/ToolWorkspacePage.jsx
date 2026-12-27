@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CheckCircle2, AlertCircle, Download, Loader2 } from 'lucide-react';
 import FileDropzone, { formatBytes } from '../../components/FileDropzone';
+import PdfPageEditor from '../../components/PdfPageEditor';
 import api, { downloadAuthorizedFile } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 
@@ -65,6 +66,8 @@ export default function ToolWorkspacePage({ toolKey }) {
   const [error, setError] = useState('');
   const [result, setResult] = useState(null);
   const [usageInfo, setUsageInfo] = useState(null);
+  const [editorPages, setEditorPages] = useState([]);
+  const [selectedIds, setSelectedIds] = useState([]);
 
   const maxSizeLabel = user?.plan === 'premium' ? '50 MB' : '10 MB';
   const usageKey = toolKey.replace(/-/g, '_') + (toolKey === 'merge' || toolKey === 'split' || toolKey === 'compress' ? '_pdf' : '');
@@ -98,6 +101,37 @@ export default function ToolWorkspacePage({ toolKey }) {
       }
       if (config.hasPageRange) formData.append('pageRange', pageRange);
       if (config.hasCompressionLevel) formData.append('level', level);
+
+      if (toolKey === 'merge' && editorPages.length > 0) {
+        formData.append(
+          'pagePlan',
+          JSON.stringify(
+            editorPages.map((p) => ({
+              fileIndex: p.fileIndex,
+              pageIndex: p.pageIndex,
+              rotation: p.rotation,
+            }))
+          )
+        );
+      }
+
+      if (toolKey === 'split' && editorPages.length > 0) {
+        const targetPages =
+          selectedIds.length > 0
+            ? editorPages.filter((p) => selectedIds.includes(p.uid))
+            : editorPages;
+        if (targetPages.length > 0) {
+          formData.append(
+            'pagePlan',
+            JSON.stringify(
+              targetPages.map((p) => ({
+                pageIndex: p.pageIndex,
+                rotation: p.rotation,
+              }))
+            )
+          );
+        }
+      }
 
       const res = await api.post(config.endpoint, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
@@ -152,8 +186,20 @@ export default function ToolWorkspacePage({ toolKey }) {
           setFiles(next);
           setStatus('idle');
           setError('');
+          setSelectedIds([]);
         }}
       />
+
+      {files.length > 0 && config.accept === '.pdf' && (
+        <PdfPageEditor
+          files={files}
+          pages={editorPages}
+          onPagesChange={setEditorPages}
+          selectable={toolKey === 'split'}
+          selectedIds={selectedIds}
+          onSelectedIdsChange={setSelectedIds}
+        />
+      )}
 
       {config.hasPageRange && (
         <div className="bg-surface border border-line rounded-xl p-4">
