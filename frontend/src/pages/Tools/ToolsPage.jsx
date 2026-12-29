@@ -40,7 +40,7 @@ export default function ToolsPage() {
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-navy">All Doxtract AI Tools ({TOOL_CATALOGUE.length})</h1>
           <p className="text-sm text-muted mt-1">
-            Browse all 10 active categories. Search by tool name or Tool ID (e.g. PDF-002, PPT-011).
+            Browse all 9 active categories. Search by tool name or Tool ID (e.g. PDF-002, PPT-011).
           </p>
         </div>
         <div className="text-xs text-muted">
