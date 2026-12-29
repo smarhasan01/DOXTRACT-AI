@@ -1,55 +1,38 @@
-# Doxtract AI � Active 127-Tool Catalogue
+# Doxtract AI — Active 105-Tool Catalogue
 
-Total Active Tools: **127** across **10** categories.
+Total Active Tools: **105** across **9** categories.
 
-## A. PDF Tools (45)
+## A. PDF Tools (28)
 | ID | Tool Name | Tier | Status |
 |---|---|---|---|
 | `PDF-002` | Merge PDF | Free | implemented |
 | `PDF-003` | Split PDF | Free | implemented |
 | `PDF-015` | Compress PDF | Free | implemented |
-| `PDF-027` | PDF to Word | Free | implemented |
 | `PDF-001` | Organize PDF | Free | coming_soon |
-| `PDF-004` | Remove PDF Pages | Free | coming_soon |
-| `PDF-005` | Extract PDF Pages | Free | coming_soon |
 | `PDF-006` | Rotate PDF | Free | coming_soon |
-| `PDF-007` | Reorder PDF Pages | Free | coming_soon |
 | `PDF-008` | Insert PDF Pages | Free | coming_soon |
 | `PDF-009` | Duplicate PDF Pages | Free | coming_soon |
 | `PDF-010` | Add Blank Pages | Free | coming_soon |
-| `PDF-011` | Remove Blank Pages | Freemium | coming_soon |
 | `PDF-012` | Reverse PDF Pages | Free | coming_soon |
-| `PDF-013` | Split by Page Range | Free | coming_soon |
-| `PDF-014` | Split PDF by Size | Freemium | coming_soon |
-| `PDF-016` | Strong Compression | Premium | coming_soon |
 | `PDF-017` | Repair PDF | Freemium | coming_soon |
 | `PDF-018` | OCR PDF | Premium | coming_soon |
 | `PDF-019` | Remove Metadata | Free | coming_soon |
 | `PDF-020` | PDF to Grayscale | Free | coming_soon |
 | `PDF-021` | Flatten PDF | Free | coming_soon |
-| `PDF-022` | PDF Page Size | Free | coming_soon |
 | `PDF-023` | PDF to PDF/A | Premium | coming_soon |
 | `PDF-024` | PDF/A Validator | Premium | coming_soon |
 | `PDF-025` | PDF Accessibility Checker | Premium | coming_soon |
 | `PDF-026` | PDF/UA Validator | Premium | coming_soon |
-| `PDF-028` | PDF to Excel | Freemium | coming_soon |
-| `PDF-029` | PDF to PowerPoint | Premium | coming_soon |
-| `PDF-030` | PDF to JPG | Free | coming_soon |
-| `PDF-031` | PDF to PNG | Free | coming_soon |
 | `PDF-032` | PDF to Text | Free | coming_soon |
 | `PDF-033` | PDF to HTML | Free | coming_soon |
 | `PDF-034` | PDF to Markdown | Free | coming_soon |
 | `PDF-035` | Extract Images from PDF | Freemium | coming_soon |
-| `PDF-036` | Edit PDF | Freemium | coming_soon |
 | `PDF-037` | PDF Annotator | Free | coming_soon |
-| `PDF-038` | Crop PDF | Free | coming_soon |
 | `PDF-039` | Add Page Numbers | Free | coming_soon |
 | `PDF-040` | Watermark PDF | Free | coming_soon |
 | `PDF-041` | Add Header and Footer | Free | coming_soon |
 | `PDF-042` | Add Shapes | Free | coming_soon |
 | `PDF-043` | Highlight PDF | Free | coming_soon |
-| `PDF-044` | PDF Form Filler | Free | coming_soon |
-| `PDF-045` | Create PDF Forms | Premium | coming_soon |
 
 ## B. Word & Document Tools (12)
 | ID | Tool Name | Tier | Status |
@@ -142,15 +125,6 @@ Total Active Tools: **127** across **10** categories.
 | `BIZ-006` | Quotation Generator | Free | coming_soon |
 | `BIZ-007` | Estimate Generator | Free | coming_soon |
 | `BIZ-008` | Delivery Note Generator | Free | coming_soon |
-
-## H. Forms & Data Extraction (5)
-| ID | Tool Name | Tier | Status |
-|---|---|---|---|
-| `FRM-001` | PDF Form Builder | Premium | coming_soon |
-| `FRM-002` | Online Form Builder | Freemium | coming_soon |
-| `FRM-003` | Form to PDF | Free | coming_soon |
-| `FRM-004` | Form to Excel | Freemium | coming_soon |
-| `FRM-005` | Form Data Extractor | Freemium | coming_soon |
 
 ## I. Document Generation (6)
 | ID | Tool Name | Tier | Status |
