@@ -67,7 +67,7 @@ export default function ToolsPage() {
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="w-full px-3 py-2 border border-line rounded-lg text-sm bg-surface"
           >
-            <option value="ALL">All 10 Categories</option>
+            <option value="ALL">All 9 Categories</option>
             {CATEGORIES.map((c) => (
               <option key={c.code} value={c.code}>
                 {c.code}. {c.name}
