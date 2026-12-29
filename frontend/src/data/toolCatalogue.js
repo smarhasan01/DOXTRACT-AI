@@ -1,4 +1,4 @@
-// Active 127-tool MVP catalogue (350-tool Master Catalogue preserved in docs/tool-catalogue/MASTER-TOOL-CATALOGUE.md)
+// Active 105-tool MVP catalogue. Historical master catalogue is preserved in docs/tool-catalogue/MASTER-TOOL-CATALOGUE.md
 export const CATEGORIES = [
   {
     "code": "A",
@@ -27,10 +27,6 @@ export const CATEGORIES = [
   {
     "code": "G",
     "name": "Business Document Tools"
-  },
-  {
-    "code": "H",
-    "name": "Forms & Data Extraction"
   },
   {
     "code": "I",
@@ -100,34 +96,6 @@ export const TOOL_CATALOGUE = [
     "route": "/tools/pdf-001"
   },
   {
-    "id": "PDF-004",
-    "name": "Remove PDF Pages",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-004"
-  },
-  {
-    "id": "PDF-005",
-    "name": "Extract PDF Pages",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-005"
-  },
-  {
     "id": "PDF-006",
     "name": "Rotate PDF",
     "categoryCode": "A",
@@ -140,20 +108,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P1",
     "status": "coming_soon",
     "route": "/tools/pdf-006"
-  },
-  {
-    "id": "PDF-007",
-    "name": "Reorder PDF Pages",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-007"
   },
   {
     "id": "PDF-008",
@@ -198,20 +152,6 @@ export const TOOL_CATALOGUE = [
     "route": "/tools/pdf-010"
   },
   {
-    "id": "PDF-011",
-    "name": "Remove Blank Pages",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib` + `pdf-parse`",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-011"
-  },
-  {
     "id": "PDF-012",
     "name": "Reverse PDF Pages",
     "categoryCode": "A",
@@ -224,48 +164,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P1",
     "status": "coming_soon",
     "route": "/tools/pdf-012"
-  },
-  {
-    "id": "PDF-013",
-    "name": "Split by Page Range",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF[]",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-013"
-  },
-  {
-    "id": "PDF-014",
-    "name": "Split PDF by Size",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF[]",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-014"
-  },
-  {
-    "id": "PDF-016",
-    "name": "Strong Compression",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "Ghostscript (`gs`)",
-    "aiRequired": false,
-    "tier": "Premium",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-016"
   },
   {
     "id": "PDF-017",
@@ -336,20 +234,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P1",
     "status": "coming_soon",
     "route": "/tools/pdf-021"
-  },
-  {
-    "id": "PDF-022",
-    "name": "PDF Page Size",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-022"
   },
   {
     "id": "PDF-023",
@@ -464,20 +348,6 @@ export const TOOL_CATALOGUE = [
     "route": "/tools/pdf-035"
   },
   {
-    "id": "PDF-036",
-    "name": "Edit PDF",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib` + Canvas UI",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-036"
-  },
-  {
     "id": "PDF-037",
     "name": "PDF Annotator",
     "categoryCode": "A",
@@ -490,20 +360,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P1",
     "status": "coming_soon",
     "route": "/tools/pdf-037"
-  },
-  {
-    "id": "PDF-038",
-    "name": "Crop PDF",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "coming_soon",
-    "route": "/tools/pdf-038"
   },
   {
     "id": "PDF-039",
@@ -574,34 +430,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P1",
     "status": "coming_soon",
     "route": "/tools/pdf-043"
-  },
-  {
-    "id": "PDF-044",
-    "name": "PDF Form Filler",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/pdf-044"
-  },
-  {
-    "id": "PDF-045",
-    "name": "Create PDF Forms",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Premium",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/pdf-045"
   },
   {
     "id": "DOC-001",
@@ -1554,76 +1382,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P7",
     "status": "coming_soon",
     "route": "/tools/biz-008"
-  },
-  {
-    "id": "FRM-001",
-    "name": "PDF Form Builder",
-    "categoryCode": "H",
-    "category": "Forms & Data Extraction",
-    "input": "UI Schema",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Premium",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/frm-001"
-  },
-  {
-    "id": "FRM-002",
-    "name": "Online Form Builder",
-    "categoryCode": "H",
-    "category": "Forms & Data Extraction",
-    "input": "UI Schema",
-    "output": "Web Form",
-    "backendTech": "React + MongoDB",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/frm-002"
-  },
-  {
-    "id": "FRM-003",
-    "name": "Form to PDF",
-    "categoryCode": "H",
-    "category": "Forms & Data Extraction",
-    "input": "Submission",
-    "output": "PDF",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/frm-003"
-  },
-  {
-    "id": "FRM-004",
-    "name": "Form to Excel",
-    "categoryCode": "H",
-    "category": "Forms & Data Extraction",
-    "input": "Submissions",
-    "output": "XLSX",
-    "backendTech": "`exceljs`",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/frm-004"
-  },
-  {
-    "id": "FRM-005",
-    "name": "Form Data Extractor",
-    "categoryCode": "H",
-    "category": "Forms & Data Extraction",
-    "input": "PDF",
-    "output": "JSON/CSV",
-    "backendTech": "`pdf-lib`",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P7",
-    "status": "coming_soon",
-    "route": "/tools/frm-005"
   },
   {
     "id": "GEN-001",
