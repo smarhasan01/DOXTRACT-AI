@@ -86,20 +86,6 @@ export const TOOL_CATALOGUE = [
     "route": "/tools/compress"
   },
   {
-    "id": "PDF-027",
-    "name": "PDF to Word",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "DOCX",
-    "backendTech": "`pdf-parse` + `docx`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P1",
-    "status": "implemented",
-    "route": "/tools/pdf-to-word"
-  },
-  {
     "id": "PDF-001",
     "name": "Organize PDF",
     "categoryCode": "A",
@@ -420,62 +406,6 @@ export const TOOL_CATALOGUE = [
     "priority": "P10",
     "status": "coming_soon",
     "route": "/tools/pdf-026"
-  },
-  {
-    "id": "PDF-028",
-    "name": "PDF to Excel",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "XLSX",
-    "backendTech": "`pdf-parse` + `exceljs`",
-    "aiRequired": false,
-    "tier": "Freemium",
-    "priority": "P3",
-    "status": "coming_soon",
-    "route": "/tools/pdf-028"
-  },
-  {
-    "id": "PDF-029",
-    "name": "PDF to PowerPoint",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PPTX",
-    "backendTech": "`pdfjs` + `pptxgenjs`",
-    "aiRequired": false,
-    "tier": "Premium",
-    "priority": "P4",
-    "status": "coming_soon",
-    "route": "/tools/pdf-029"
-  },
-  {
-    "id": "PDF-030",
-    "name": "PDF to JPG",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "JPG[]",
-    "backendTech": "Poppler / `pdfjs`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P5",
-    "status": "coming_soon",
-    "route": "/tools/pdf-030"
-  },
-  {
-    "id": "PDF-031",
-    "name": "PDF to PNG",
-    "categoryCode": "A",
-    "category": "PDF Tools",
-    "input": "PDF",
-    "output": "PNG[]",
-    "backendTech": "Poppler / `pdfjs`",
-    "aiRequired": false,
-    "tier": "Free",
-    "priority": "P5",
-    "status": "coming_soon",
-    "route": "/tools/pdf-031"
   },
   {
     "id": "PDF-032",
