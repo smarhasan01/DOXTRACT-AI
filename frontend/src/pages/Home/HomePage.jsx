@@ -98,7 +98,7 @@ export default function HomePage() {
           {POPULAR_TOOLS.map((tool) => {
             const Icon = tool.icon;
             return (
-              <Link key={tool.to} to={tool.to} className="group bg-surface border border-line rounded-xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-navy/40 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+              <Link key={tool.to} to={tool.to} className="card-hover group bg-surface border border-line rounded-xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-navy/40 transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
                 <div className="w-10 h-10 rounded-lg bg-navy/5 text-navy flex items-center justify-center mb-3.5 group-hover:bg-navy group-hover:text-white transition-colors">
                   <Icon className="w-5 h-5" />
                 </div>
@@ -107,7 +107,7 @@ export default function HomePage() {
               </Link>
             );
           })}
-          <Link to="/ai" className="group bg-surface border border-ai/30 rounded-xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-ai transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ai">
+          <Link to="/ai" className="card-hover group bg-surface border border-ai/30 rounded-xl p-5 shadow-sm hover:shadow-lg hover:-translate-y-1 hover:border-ai transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ai">
             <div className="w-10 h-10 rounded-lg bg-ai/10 text-ai flex items-center justify-center mb-3.5 group-hover:bg-ai group-hover:text-white transition-colors">
               <Sparkles className="w-5 h-5" />
             </div>
@@ -125,7 +125,7 @@ export default function HomePage() {
             { step: '2. Process', desc: 'Reorder pages, convert formats, or ask the AI Assistant.' },
             { step: '3. Download', desc: 'Get your processed file or structured AI insights.' },
           ].map((item) => (
-            <div key={item.step} className="bg-surface border border-line rounded-xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-navy/30 transition-all duration-300 ease-out">
+            <div key={item.step} className="card-hover bg-surface border border-line rounded-xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-navy/30 transition-all duration-300 ease-out">
               <h3 className="font-semibold text-navy">{item.step}</h3>
               <p className="text-sm text-muted mt-1">{item.desc}</p>
             </div>
@@ -134,9 +134,9 @@ export default function HomePage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
-        <h2 className="text-2xl font-semibold text-navy mb-5">Free vs Premium</h2>
+        <h2 className="text-2xl font-semibold text-navy mb-5">Plans for Every Workflow</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-surface border border-line rounded-xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
+          <div className="card-hover bg-surface border border-line rounded-xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
             <h3 className="text-lg font-semibold text-ink">Free Plan</h3>
             <p className="text-sm text-muted mt-1">Great for everyday students and quick tasks.</p>
             <ul className="mt-4 space-y-2.5 text-sm text-ink">
@@ -146,7 +146,7 @@ export default function HomePage() {
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 2 structured data extractions/day</li>
             </ul>
           </div>
-          <div className="bg-surface border-2 border-navy rounded-xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
+          <div className="card-hover bg-surface border-2 border-navy rounded-xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
             <h3 className="text-lg font-semibold text-navy">Premium Plan</h3>
             <p className="text-sm text-muted mt-1">Built for heavier workflows and professionals.</p>
             <ul className="mt-4 space-y-2.5 text-sm text-ink">
@@ -164,7 +164,7 @@ export default function HomePage() {
         <h2 className="text-2xl font-semibold text-navy mb-5">Frequently Asked Questions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {FAQS.map((item) => (
-            <div key={item.q} className="bg-surface border border-line rounded-xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-navy/30 transition-all duration-300 ease-out">
+            <div key={item.q} className="card-hover bg-surface border border-line rounded-xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-navy/30 transition-all duration-300 ease-out">
               <h3 className="font-semibold text-sm text-ink">{item.q}</h3>
               <p className="text-xs text-muted mt-2 leading-relaxed">{item.a}</p>
             </div>
