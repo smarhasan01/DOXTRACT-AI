@@ -27,7 +27,7 @@ export default function LoginPage() {
 
   return (
     <div className="max-w-md mx-auto px-4 py-16">
-      <div className="bg-surface border border-line rounded-xl p-6 space-y-5">
+      <div className="card-hover bg-surface border border-line rounded-xl p-6 space-y-5">
         <div>
           <h1 className="text-xl font-bold text-navy">Welcome back</h1>
           <p className="text-sm text-muted mt-1">Sign in to your Doxtract AI account.</p>
