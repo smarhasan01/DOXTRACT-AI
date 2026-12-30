@@ -6,7 +6,7 @@ export default function AboutPage() {
         Doxtract AI is an all-in-one document processing, conversion, automation, and AI workspace built for students, teachers, freelancers, and businesses. Our mission is simple: <strong>Your Documents. Smarter, Simpler, Faster.</strong>
       </p>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-surface border border-line rounded-xl p-5">
+        <div className="card-hover bg-surface border border-line rounded-xl p-5">
           <h2 className="font-semibold text-ink">Document Processing</h2>
           <p className="text-xs text-muted mt-1">
             Powered by pdf-lib, LibreOffice headless, Ghostscript, and Mammoth for reliable conversions and PDF manipulation.
