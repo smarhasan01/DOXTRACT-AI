@@ -57,9 +57,12 @@ async function updateUser(req, res, next) {
     await user.save();
 
     if (plan && ['free', 'premium', 'pro', 'business'].includes(plan)) {
-      const subscription = user.currentSubscriptionId
+      let subscription = user.currentSubscriptionId
         ? await Subscription.findById(user.currentSubscriptionId)
-        : await Subscription.create({ userId: user._id, plan: 'free' });
+        : null;
+      if (!subscription) {
+        subscription = await Subscription.create({ userId: user._id, plan: 'free' });
+      }
       const startDate = new Date();
       const billingCycle = subscription.billingCycle || 'monthly';
       const expiryDate = plan === 'free' ? null : new Date(startDate);
