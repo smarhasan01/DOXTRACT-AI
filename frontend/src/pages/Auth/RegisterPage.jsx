@@ -9,6 +9,8 @@ export default function RegisterPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -28,6 +30,32 @@ export default function RegisterPage() {
     } finally {
       setLoading(false);
     }
+  }
+
+  function PasswordVisibilityButton({ visible, onToggle, label }) {
+    return (
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label={visible ? `Hide ${label}` : `Show ${label}`}
+        title={visible ? `Hide ${label}` : `Show ${label}`}
+        className="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-navy"
+      >
+        {visible ? (
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 3l18 18" />
+            <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+            <path d="M9.9 5.2A11.5 11.5 0 0112 5c5 0 8.3 4.1 9.5 6.1a1.7 1.7 0 010 1.8 15.8 15.8 0 01-3.1 3.5" />
+            <path d="M6.2 6.2a16.4 16.4 0 00-3.7 4.9 1.7 1.7 0 000 1.8C3.7 14.9 7 19 12 19a11 11 0 004.1-.8" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2.5 12s3.3-7 9.5-7 9.5 7 9.5 7-3.3 7-9.5 7-9.5-7-9.5-7z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
+      </button>
+    );
   }
 
   return (
@@ -64,25 +92,39 @@ export default function RegisterPage() {
           </div>
           <div>
             <label className="block text-sm font-medium text-ink mb-1">Password</label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-line rounded-lg text-sm focus:outline-none focus:border-navy"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                required
+                minLength={8}
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="w-full px-3 py-2 pr-11 border border-line rounded-lg text-sm focus:outline-none focus:border-navy"
+              />
+              <PasswordVisibilityButton
+                visible={showPassword}
+                onToggle={() => setShowPassword((visible) => !visible)}
+                label="password"
+              />
+            </div>
           </div>
           <div>
             <label className="block text-sm font-medium text-ink mb-1">Confirm Password</label>
-            <input
-              type="password"
-              required
-              minLength={8}
-              value={confirmPassword}
-              onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-line rounded-lg text-sm focus:outline-none focus:border-navy"
-            />
+            <div className="relative">
+              <input
+                type={showConfirmPassword ? 'text' : 'password'}
+                required
+                minLength={8}
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                className="w-full px-3 py-2 pr-11 border border-line rounded-lg text-sm focus:outline-none focus:border-navy"
+              />
+              <PasswordVisibilityButton
+                visible={showConfirmPassword}
+                onToggle={() => setShowConfirmPassword((visible) => !visible)}
+                label="confirm password"
+              />
+            </div>
           </div>
           <button
             type="submit"
