@@ -3,6 +3,7 @@ const Subscription = require('../models/Subscription');
 const ProcessingHistory = require('../models/ProcessingHistory');
 const ProcessedFile = require('../models/ProcessedFile');
 const env = require('../config/env');
+const User = require('../models/User');
 
 async function getUsage(req, res, next) {
   try {
@@ -34,15 +35,29 @@ async function getSubscription(req, res, next) {
 
 async function requestUpgrade(req, res, next) {
   try {
-    const sub = await Subscription.findByIdAndUpdate(
-      req.user.currentSubscriptionId,
-      { status: 'pending_upgrade' },
-      { new: true }
-    );
+    let sub = req.user.currentSubscriptionId
+      ? await Subscription.findById(req.user.currentSubscriptionId)
+      : null;
+
+    // Older accounts may not have a subscription record linked yet.
+    if (!sub) {
+      sub = await Subscription.create({
+        userId: req.user._id,
+        plan: 'free',
+        status: 'pending_upgrade',
+      });
+      await User.findByIdAndUpdate(req.user._id, {
+        currentSubscriptionId: sub._id,
+      });
+    } else if (sub.status !== 'pending_upgrade') {
+      sub.status = 'pending_upgrade';
+      await sub.save();
+    }
+
     res.status(200).json({
       success: true,
       data: {
-        message: 'Upgrade request submitted. An administrator can approve your Premium plan.',
+        message: 'Your Premium upgrade request has been submitted for review.',
         subscription: sub,
       },
     });
