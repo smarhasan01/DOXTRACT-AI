@@ -175,7 +175,7 @@ export default function AIAssistantPage() {
             </button>
           </div>
 
-          <div className="bg-surface border border-line rounded-xl p-4 space-y-3">
+          <div className="card-hover bg-surface border border-line rounded-xl p-4 space-y-3">
             <h2 className="text-sm font-semibold text-ink">My AI Documents</h2>
             {documents.length === 0 ? (
               <p className="text-xs text-muted">No documents uploaded yet.</p>
