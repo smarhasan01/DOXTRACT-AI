@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Sparkles, FileText, Send, Loader2, AlertCircle, Copy, Check } from 'lucide-react';
+import { Sparkles, FileText, Send, Loader2, AlertCircle, Copy, Check, Trash2 } from 'lucide-react';
 import api from '../../services/api';
 import FileDropzone, { formatBytes } from '../../components/FileDropzone';
 import { useAuth } from '../../context/AuthContext';
@@ -11,6 +11,7 @@ export default function AIAssistantPage() {
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [uploadFiles, setUploadFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
+  const [deletingDocId, setDeletingDocId] = useState(null);
 
   const [activeTab, setActiveTab] = useState('summarize'); // summarize | chat | key_points | extract
   const [summaryMode, setSummaryMode] = useState('short');
@@ -60,6 +61,33 @@ export default function AIAssistantPage() {
       setError(err.message);
     } finally {
       setUploading(false);
+    }
+  }
+
+  async function handleDeleteDocument(doc) {
+    const id = doc._id || doc.id;
+    if (!id || deletingDocId) return;
+    const confirmed = window.confirm(`Delete "${doc.filename}" from My AI Documents? This action cannot be undone.`);
+    if (!confirmed) return;
+
+    setDeletingDocId(id);
+    setError('');
+    try {
+      await api.delete(`/documents/${id}`);
+      setDocuments((prev) => {
+        const remaining = prev.filter((item) => (item._id || item.id) !== id);
+        if ((selectedDoc?._id || selectedDoc?.id) === id) {
+          setSelectedDoc(remaining[0] || null);
+          setAiResult(null);
+          setChatHistory([]);
+          setConversationId(null);
+        }
+        return remaining;
+      });
+    } catch (err) {
+      setError(err.response?.data?.message || err.message || 'Could not delete this document.');
+    } finally {
+      setDeletingDocId(null);
     }
   }
 
@@ -135,7 +163,7 @@ export default function AIAssistantPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="w-full min-w-0 max-w-7xl mx-auto px-2 sm:px-3 lg:px-4 py-2 sm:py-3 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-navy flex items-center gap-2">
           <Sparkles className="w-6 h-6 text-ai" />
@@ -175,17 +203,22 @@ export default function AIAssistantPage() {
             </button>
           </div>
 
-          <div className="card-hover bg-surface border border-line rounded-xl p-4 space-y-3">
-            <h2 className="text-sm font-semibold text-ink">My AI Documents</h2>
+          <div className="card-hover bg-surface border border-line rounded-xl p-4 space-y-3 min-w-0">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="text-sm font-semibold text-ink">My AI Documents</h2>
+              <span className="text-[11px] text-muted">{documents.length} file{documents.length === 1 ? '' : 's'}</span>
+            </div>
             {documents.length === 0 ? (
               <p className="text-xs text-muted">No documents uploaded yet.</p>
             ) : (
-              <ul className="space-y-2 max-h-64 overflow-y-auto">
+              <ul className="space-y-2 max-h-72 overflow-y-auto pr-1">
                 {documents.map((doc) => {
                   const id = doc._id || doc.id;
                   const active = (selectedDoc?._id || selectedDoc?.id) === id;
                   return (
-                    <li key={id}>
+                    <li key={id} className={`flex items-center gap-2 rounded-lg border p-2 transition-colors ${
+                      active ? 'border-ai bg-ai/5' : 'border-line hover:bg-canvas'
+                    }`}>
                       <button
                         type="button"
                         onClick={() => {
@@ -194,17 +227,29 @@ export default function AIAssistantPage() {
                           setChatHistory([]);
                           setConversationId(null);
                         }}
-                        className={`w-full text-left px-3 py-2 rounded-lg border text-xs transition-colors ${
-                          active ? 'border-ai bg-ai/5 text-ink' : 'border-line hover:bg-canvas text-muted'
-                        }`}
+                        className="min-w-0 flex-1 text-left px-1 py-1 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ai"
                       >
-                        <div className="flex items-center gap-2 font-medium text-ink truncate">
+                        <div className="flex items-center gap-2 font-medium text-ink text-xs min-w-0">
                           <FileText className="w-3.5 h-3.5 text-navy shrink-0" />
                           <span className="truncate">{doc.filename}</span>
                         </div>
-                        <div className="mt-1 text-[11px] text-muted">
+                        <div className="mt-1 text-[11px] text-muted pl-5">
                           {doc.fileType?.toUpperCase()} • {formatBytes(doc.fileSize)} • {doc.pageCount || 1} page(s)
                         </div>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteDocument(doc)}
+                        disabled={deletingDocId === id || Boolean(deletingDocId)}
+                        title="Delete document"
+                        aria-label={`Delete ${doc.filename}`}
+                        className="shrink-0 p-2 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                      >
+                        {deletingDocId === id ? (
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                        ) : (
+                          <Trash2 className="w-4 h-4" />
+                        )}
                       </button>
                     </li>
                   );
