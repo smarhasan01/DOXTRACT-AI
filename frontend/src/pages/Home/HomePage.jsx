@@ -147,14 +147,16 @@ export default function HomePage() {
             </ul>
           </div>
           <div className="card-hover bg-surface border-2 border-navy rounded-xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
-            <h3 className="text-lg font-semibold text-navy">Premium Plan</h3>
-            <p className="text-sm text-muted mt-1">Built for heavier workflows and professionals.</p>
+            <h3 className="text-lg font-semibold text-navy">Pro & Business Plans</h3>
+            <p className="text-sm text-muted mt-1">More capacity for regular work and growing teams.</p>
             <ul className="mt-4 space-y-2.5 text-sm text-ink">
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Up to 50 MB per file</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 100 operations/day per supported tool</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 100 AI summaries & key-point requests/day</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 200 AI chat questions/day</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Pro: $3.99/month or $39.99/year</li>
+              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Business: $5.99/month or $59.99/year</li>
             </ul>
+            <Link to="/pricing" className="inline-flex mt-4 text-sm font-semibold text-navy hover:underline">Compare plans <ArrowRight className="w-4 h-4 ml-1" /></Link>
           </div>
         </div>
         <p className="text-xs text-muted mt-4">Premium upgrades are currently reviewed manually; online payment is not available yet.</p>
