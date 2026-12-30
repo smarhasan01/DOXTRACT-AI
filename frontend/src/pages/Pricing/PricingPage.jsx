@@ -82,7 +82,7 @@ export default function PricingPage() {
         <div className="bg-surface border-2 border-navy rounded-xl p-6 flex flex-col justify-between">
           <div>
             <h2 className="text-xl font-bold text-navy">Premium</h2>
-            <p className="text-2xl font-bold text-navy mt-2">Premium <span className="text-xs font-normal text-muted">/ admin-approved</span></p>
+            <p className="text-2xl font-bold text-navy mt-2">Premium <span className="text-xs font-normal text-muted">/ manual review</span></p>
             <ul className="mt-6 space-y-2.5 text-sm text-ink">
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> Max 50 MB per file</li>
               <li className="flex items-center gap-2"><Check className="w-4 h-4 text-green-600" /> 100 operations/day per supported tool</li>
