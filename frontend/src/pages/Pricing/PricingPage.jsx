@@ -12,12 +12,12 @@ const PLANS = [
   },
   {
     id: 'pro', name: 'Pro', description: 'More capacity for regular work.',
-    monthly: 7.99, yearly: 79.99, icon: Sparkles, popular: true,
+    monthly: 3.99, yearly: 39.99, icon: Sparkles, popular: true,
     features: ['50 MB maximum file size', '100 operations/day per supported tool', '100 AI summaries & key-point requests/day', '200 AI chat questions/day', '100 structured data extractions/day'],
   },
   {
     id: 'business', name: 'Business', description: 'For teams and demanding workflows.',
-    monthly: 11.99, yearly: 119.99, icon: Building2,
+    monthly: 5.99, yearly: 59.99, icon: Building2,
     features: ['50 MB maximum file size', '100 operations/day per supported tool', '100 AI summaries & key-point requests/day', '200 AI chat questions/day', '100 structured data extractions/day', 'Priority plan review'],
   },
 ];
@@ -55,7 +55,7 @@ export default function PricingPage() {
     }
   }
 
-  const currentPlan = user?.plan || 'free';
+  const currentPlan = subscription?.status === 'active' ? subscription.plan : (user?.plan || 'free');
   const pendingPlan = subscription?.requestedPlan;
 
   return (
