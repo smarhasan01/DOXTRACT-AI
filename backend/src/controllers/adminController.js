@@ -8,7 +8,7 @@ async function getOverview(req, res, next) {
   try {
     const [totalUsers, premiumUsers, totalProcessed, statusCounts, recentActivity] = await Promise.all([
       User.countDocuments(),
-      Subscription.countDocuments({ plan: 'premium', status: 'active' }),
+      Subscription.countDocuments({ plan: { $in: ['premium', 'pro', 'business'] }, status: 'active' }),
       ProcessingHistory.countDocuments(),
       ProcessingHistory.aggregate([{ $group: { _id: '$status', count: { $sum: 1 } } }]),
       ProcessingHistory.find().sort({ createdAt: -1 }).limit(10).populate('userId', 'name email'),
@@ -56,12 +56,26 @@ async function updateUser(req, res, next) {
     }
     await user.save();
 
-    if (plan && ['free', 'premium'].includes(plan)) {
-      await Subscription.findByIdAndUpdate(user.currentSubscriptionId, {
-        plan,
-        status: 'active',
-        startDate: new Date(),
-      });
+    if (plan && ['free', 'premium', 'pro', 'business'].includes(plan)) {
+      const subscription = user.currentSubscriptionId
+        ? await Subscription.findById(user.currentSubscriptionId)
+        : await Subscription.create({ userId: user._id, plan: 'free' });
+      const startDate = new Date();
+      const billingCycle = subscription.billingCycle || 'monthly';
+      const expiryDate = plan === 'free' ? null : new Date(startDate);
+      if (expiryDate) {
+        expiryDate.setMonth(expiryDate.getMonth() + (billingCycle === 'yearly' ? 12 : 1));
+      }
+      subscription.plan = plan;
+      subscription.status = 'active';
+      subscription.startDate = startDate;
+      subscription.expiryDate = expiryDate;
+      subscription.requestedPlan = null;
+      await subscription.save();
+      if (!user.currentSubscriptionId) {
+        user.currentSubscriptionId = subscription._id;
+        await user.save();
+      }
     }
 
     const updated = await User.findById(user._id).select('-passwordHash').populate('currentSubscriptionId');
