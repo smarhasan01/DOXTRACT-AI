@@ -163,7 +163,7 @@ export default function AIAssistantPage() {
   }
 
   return (
-    <div className="w-full min-w-0 max-w-7xl mx-auto px-2 sm:px-3 lg:px-4 py-2 sm:py-3 space-y-6">
+    <div className="w-full min-w-0 max-w-none px-2 sm:px-3 lg:px-4 py-2 sm:py-3 space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-navy flex items-center gap-2">
           <Sparkles className="w-6 h-6 text-ai" />
@@ -243,12 +243,15 @@ export default function AIAssistantPage() {
                         disabled={deletingDocId === id || Boolean(deletingDocId)}
                         title="Delete document"
                         aria-label={`Delete ${doc.filename}`}
-                        className="shrink-0 p-2 rounded-lg text-muted hover:text-red-600 hover:bg-red-50 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                        className="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg border border-red-200 bg-red-50 text-red-600 hover:bg-red-100 hover:border-red-300 disabled:opacity-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                       >
                         {deletingDocId === id ? (
                           <Loader2 className="w-4 h-4 animate-spin" />
                         ) : (
-                          <Trash2 className="w-4 h-4" />
+                          <>
+                            <Trash2 className="w-4 h-4" />
+                            <span className="text-xs font-semibold">Delete</span>
+                          </>
                         )}
                       </button>
                     </li>
