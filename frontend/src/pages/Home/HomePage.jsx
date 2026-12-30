@@ -39,7 +39,7 @@ export default function HomePage() {
 
   return (
     <div className="overflow-hidden">
-      <section className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
+      <section className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-8 sm:pt-10 sm:pb-10 text-center">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -top-24 -z-10 flex justify-center overflow-hidden">
           <div className="h-72 w-[42rem] rounded-full bg-gradient-to-tr from-ai/15 via-navy/10 to-blue-400/15 blur-3xl" />
         </div>
@@ -84,7 +84,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
         <div className="flex items-end justify-between mb-6">
           <div>
             <h2 className="text-2xl font-semibold text-navy">Popular Document Tools</h2>
@@ -117,8 +117,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <h2 className="text-2xl font-semibold text-navy mb-6">How It Works</h2>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-2xl font-semibold text-navy mb-5">How It Works</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             { step: '1. Upload', desc: 'Choose your PDF or Word document.' },
@@ -133,8 +133,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <h2 className="text-2xl font-semibold text-navy mb-6">Free vs Premium</h2>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-2xl font-semibold text-navy mb-5">Free vs Premium</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="bg-surface border border-line rounded-xl p-6 shadow-sm hover:-translate-y-1 hover:shadow-lg transition-all duration-300 ease-out">
             <h3 className="text-lg font-semibold text-ink">Free Plan</h3>
@@ -160,8 +160,8 @@ export default function HomePage() {
         <p className="text-xs text-muted mt-4">Premium upgrades are currently reviewed manually; online payment is not available yet.</p>
       </section>
 
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-        <h2 className="text-2xl font-semibold text-navy mb-6">Frequently Asked Questions</h2>
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+        <h2 className="text-2xl font-semibold text-navy mb-5">Frequently Asked Questions</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {FAQS.map((item) => (
             <div key={item.q} className="bg-surface border border-line rounded-xl p-5 shadow-sm hover:-translate-y-1 hover:shadow-lg hover:border-navy/30 transition-all duration-300 ease-out">
