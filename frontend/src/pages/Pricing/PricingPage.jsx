@@ -21,7 +21,7 @@ export default function PricingPage() {
     } catch (err) {
       setFeedback({
         type: 'error',
-        message: err.response?.data?.message || 'We could not submit your request. Please try again.',
+        message: err.message || 'We could not submit your request. Please try again.',
       });
     } finally {
       setLoading(false);
