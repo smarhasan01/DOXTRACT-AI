@@ -12,7 +12,7 @@ export default function AboutPage() {
             Powered by pdf-lib, LibreOffice headless, Ghostscript, and Mammoth for reliable conversions and PDF manipulation.
           </p>
         </div>
-        <div className="bg-surface border border-line rounded-xl p-5">
+        <div className="card-hover bg-surface border border-line rounded-xl p-5">
           <h2 className="font-semibold text-ink">AI Document Intelligence</h2>
           <p className="text-xs text-muted mt-1">
             Grounded summarization, document chat, key-point extraction, and structured data extraction.
