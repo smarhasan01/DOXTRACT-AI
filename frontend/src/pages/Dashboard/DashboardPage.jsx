@@ -88,7 +88,7 @@ export default function DashboardPage() {
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-surface border border-line rounded-xl p-4">
+        <div className="card-hover bg-surface border border-line rounded-xl p-4">
           <p className="text-xs text-muted">Current Plan</p>
           <p className="text-lg font-semibold text-navy capitalize mt-1">{usage?.plan || user?.plan || '—'}</p>
         </div>
@@ -107,7 +107,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <Link to="/tools" className="bg-surface border border-line rounded-xl p-5 flex items-center justify-between hover:border-navy/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
+        <Link to="/tools" className="card-hover bg-surface border border-line rounded-xl p-5 flex items-center justify-between hover:border-navy/40 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
           <div>
             <h2 className="font-semibold text-ink">Document Tools</h2>
             <p className="text-xs text-muted mt-1">Convert, merge, split, or compress PDFs.</p>
@@ -124,7 +124,7 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <section className="bg-surface border border-line rounded-xl p-5 space-y-3" aria-labelledby="recent-documents-heading">
+        <section className="card-hover bg-surface border border-line rounded-xl p-5 space-y-3" aria-labelledby="recent-documents-heading">
           <div className="flex items-center justify-between">
             <h2 id="recent-documents-heading" className="font-semibold text-ink flex items-center gap-2 text-sm">
               <FileText className="w-4 h-4 text-navy" /> Recent AI Documents
