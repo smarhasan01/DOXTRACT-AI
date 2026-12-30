@@ -19,7 +19,7 @@ export default function ContactPage() {
             e.preventDefault();
             setSubmitted(true);
           }}
-          className="bg-surface border border-line rounded-xl p-6 space-y-4"
+          className="card-hover bg-surface border border-line rounded-xl p-6 space-y-4"
         >
           <input type="text" required placeholder="Your Name" className="w-full px-3 py-2 border border-line rounded-lg text-sm" />
           <input type="email" required placeholder="Your Email" className="w-full px-3 py-2 border border-line rounded-lg text-sm" />
