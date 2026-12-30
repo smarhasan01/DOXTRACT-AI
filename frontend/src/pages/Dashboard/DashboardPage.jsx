@@ -92,7 +92,7 @@ export default function DashboardPage() {
           <p className="text-xs text-muted">Current Plan</p>
           <p className="text-lg font-semibold text-navy capitalize mt-1">{usage?.plan || user?.plan || '—'}</p>
         </div>
-        <div className="bg-surface border border-line rounded-xl p-4">
+        <div className="card-hover bg-surface border border-line rounded-xl p-4">
           <p className="text-xs text-muted">Tool Operations Today</p>
           <p className="text-lg font-semibold text-ink mt-1">{usageError ? '—' : (usage?.operationCount ?? '—')}</p>
         </div>
@@ -114,7 +114,7 @@ export default function DashboardPage() {
           </div>
           <Wrench className="w-6 h-6 text-navy" />
         </Link>
-        <Link to="/ai" className="bg-surface border border-ai/30 rounded-xl p-5 flex items-center justify-between hover:border-ai transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ai">
+        <Link to="/ai" className="card-hover bg-surface border border-ai/30 rounded-xl p-5 flex items-center justify-between hover:border-ai transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ai">
           <div>
             <h2 className="font-semibold text-ink">AI Document Assistant</h2>
             <p className="text-xs text-muted mt-1">Summarize, chat, and extract key data.</p>
@@ -147,7 +147,7 @@ export default function DashboardPage() {
           )}
         </section>
 
-        <section className="bg-surface border border-line rounded-xl p-5 space-y-3" aria-labelledby="recent-activity-heading">
+        <section className="card-hover bg-surface border border-line rounded-xl p-5 space-y-3" aria-labelledby="recent-activity-heading">
           <div className="flex items-center justify-between">
             <h2 id="recent-activity-heading" className="font-semibold text-ink flex items-center gap-2 text-sm">
               <Activity className="w-4 h-4 text-navy" /> Recent Activity
