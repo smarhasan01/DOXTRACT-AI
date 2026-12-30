@@ -34,7 +34,14 @@ const PLAN_LIMITS = {
       ai_extract: 100,
     },
   },
+  // Pro and Business currently share the paid processing limits; plan-specific
+  // feature differentiation can be introduced without falling back to Free.
+  pro: null,
+  business: null,
 };
+
+PLAN_LIMITS.pro = { ...PLAN_LIMITS.premium };
+PLAN_LIMITS.business = { ...PLAN_LIMITS.premium };
 
 module.exports = {
   port: Number(process.env.PORT) || 5000,
