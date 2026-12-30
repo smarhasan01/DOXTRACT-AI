@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import PublicLayout from './layouts/PublicLayout';
@@ -24,6 +25,65 @@ import ProfilePage from './pages/Settings/ProfilePage';
 import AdminDashboardPage from './pages/Admin/AdminDashboardPage';
 
 export default function App() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    const selector = [
+      '.card-hover',
+      'article[class*="rounded"]',
+      '[class*="rounded-xl"][class*="border"][class*="p-"]',
+      '[class*="rounded-2xl"][class*="border"][class*="p-"]',
+    ].join(',');
+
+    let revealObserver;
+
+    const revealCandidates = (root) => {
+      const candidates = [];
+      if (root instanceof Element && root.matches(selector)) candidates.push(root);
+      if (root.querySelectorAll) candidates.push(...root.querySelectorAll(selector));
+
+      candidates.forEach((element) => {
+        if (
+          element.dataset.scrollReveal ||
+          element.closest('header, nav, footer') ||
+          ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(element.tagName)
+        ) return;
+
+        element.dataset.scrollReveal = 'true';
+        if (revealObserver) {
+          revealObserver.observe(element);
+        } else {
+          element.classList.add('scroll-reveal-visible');
+        }
+      });
+    };
+
+    if ('IntersectionObserver' in window) {
+      revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          entry.target.classList.toggle('scroll-reveal-visible', entry.isIntersecting);
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+    }
+
+    revealCandidates(document.body);
+
+    const mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (node instanceof Element) revealCandidates(node);
+        });
+      });
+    });
+
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      mutationObserver.disconnect();
+      if (revealObserver) revealObserver.disconnect();
+    };
+  }, []);
+
   return (
     <AuthProvider>
       <BrowserRouter>
