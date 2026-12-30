@@ -156,7 +156,7 @@ export default function AIAssistantPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Left Column */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="bg-surface border border-line rounded-xl p-4 space-y-3">
+          <div className="card-hover bg-surface border border-line rounded-xl p-4 space-y-3">
             <h2 className="text-sm font-semibold text-ink">Upload AI Document</h2>
             <FileDropzone
               accept=".pdf,.docx"
@@ -215,7 +215,7 @@ export default function AIAssistantPage() {
         </div>
 
         {/* Right Column */}
-        <div className="lg:col-span-8 bg-surface border border-line rounded-xl p-5 flex flex-col min-h-[480px]">
+        <div className="card-hover lg:col-span-8 bg-surface border border-line rounded-xl p-5 flex flex-col min-h-[480px]">
           {!selectedDoc ? (
             <div className="flex-1 flex items-center justify-center text-sm text-muted">
               Select or upload a document on the left to begin.
