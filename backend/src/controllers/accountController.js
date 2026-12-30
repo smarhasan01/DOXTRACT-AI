@@ -28,8 +28,8 @@ async function requestUpgrade(req, res, next) {
     }
 
     const prices = {
-      pro: { monthly: 7.99, yearly: 79.99 },
-      business: { monthly: 11.99, yearly: 119.99 },
+      pro: { monthly: 3.99, yearly: 39.99 },
+      business: { monthly: 5.99, yearly: 59.99 },
     };
     let sub = req.user.currentSubscriptionId ? await Subscription.findById(req.user.currentSubscriptionId) : null;
     if (sub?.status === 'pending_upgrade') {
