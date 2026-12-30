@@ -96,11 +96,11 @@ export default function DashboardPage() {
           <p className="text-xs text-muted">Tool Operations Today</p>
           <p className="text-lg font-semibold text-ink mt-1">{usageError ? '—' : (usage?.operationCount ?? '—')}</p>
         </div>
-        <div className="bg-surface border border-line rounded-xl p-4">
+        <div className="card-hover bg-surface border border-line rounded-xl p-4">
           <p className="text-xs text-muted">AI Requests Today</p>
           <p className="text-lg font-semibold text-ai mt-1">{usageError ? '—' : (usage?.aiRequestCount ?? '—')}</p>
         </div>
-        <div className="bg-surface border border-line rounded-xl p-4">
+        <div className="card-hover bg-surface border border-line rounded-xl p-4">
           <p className="text-xs text-muted">Recent Documents</p>
           <p className="text-lg font-semibold text-ink mt-1">{documentsError ? '—' : recentDocs.length}</p>
         </div>
