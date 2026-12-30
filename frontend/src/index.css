@@ -6,6 +6,15 @@
   body {
     @apply bg-canvas text-ink antialiased;
   }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.navy');
+    outline-offset: 3px;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
 }
 
 @keyframes fadeInUp {
@@ -41,7 +50,12 @@
   .animate-float-slow {
     animation: none !important;
   }
-  * {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
