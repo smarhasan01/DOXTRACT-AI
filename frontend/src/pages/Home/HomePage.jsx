@@ -159,7 +159,7 @@ export default function HomePage() {
             <Link to="/pricing" className="inline-flex mt-4 text-sm font-semibold text-navy hover:underline">Compare plans <ArrowRight className="w-4 h-4 ml-1" /></Link>
           </div>
         </div>
-        <p className="text-xs text-muted mt-4">Premium upgrades are currently reviewed manually; online payment is not available yet.</p>
+        <p className="text-xs text-muted mt-4">Pro and Business upgrade requests are reviewed manually. Online payment is not available yet.</p>
       </section>
 
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-8">
