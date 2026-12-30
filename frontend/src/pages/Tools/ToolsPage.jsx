@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Search, Sparkles, FileText, ArrowRight, Filter, CheckCircle2, Clock3 } from 'lucide-react';
+import { Search, Sparkles, FileText, ArrowRight, Filter } from 'lucide-react';
 import { CATEGORIES, TOOL_CATALOGUE } from '../../data/toolCatalogue';
 
 export default function ToolsPage() {
@@ -8,9 +8,6 @@ export default function ToolsPage() {
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [selectedCategory, setSelectedCategory] = useState('ALL');
   const [selectedTier, setSelectedTier] = useState('ALL');
-
-  const implementedCount = TOOL_CATALOGUE.filter((tool) => tool.status === 'implemented').length;
-  const comingSoonCount = TOOL_CATALOGUE.length - implementedCount;
 
   const filteredTools = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -37,28 +34,11 @@ export default function ToolsPage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-navy">Doxtract AI Tools ({TOOL_CATALOGUE.length})</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold text-navy">Doxtract AI Tools</h1>
           <p className="text-sm text-muted mt-1">Browse all 9 categories. Search by tool name or Tool ID (e.g. PDF-002).</p>
         </div>
         <div className="text-xs text-muted" aria-live="polite">
           Showing <span className="font-semibold text-ink">{filteredTools.length}</span> of {TOOL_CATALOGUE.length} tools
-        </div>
-      </div>
-
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="flex items-center gap-3 rounded-xl border border-green-200 bg-green-50 p-4">
-          <CheckCircle2 className="w-5 h-5 text-green-700 shrink-0" />
-          <div>
-            <p className="text-lg font-semibold text-green-900">{implementedCount} available now</p>
-            <p className="text-xs text-green-800">These tools can be opened and used.</p>
-          </div>
-        </div>
-        <div className="flex items-center gap-3 rounded-xl border border-line bg-surface p-4">
-          <Clock3 className="w-5 h-5 text-muted shrink-0" />
-          <div>
-            <p className="text-lg font-semibold text-ink">{comingSoonCount} coming soon</p>
-            <p className="text-xs text-muted">Preview only; processing is not available yet.</p>
-          </div>
         </div>
       </div>
 
@@ -87,7 +67,6 @@ export default function ToolsPage() {
             <option value="Free">Free</option>
             <option value="Freemium">Freemium</option>
             <option value="Premium">Premium</option>
-            <option value="Admin">Admin</option>
           </select>
         </div>
       </div>
