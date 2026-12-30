@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { UploadCloud, File as FileIcon, X } from 'lucide-react';
+import { UploadCloud, File as FileIcon, X, AlertCircle } from 'lucide-react';
 
 export function formatBytes(bytes) {
   if (!bytes) return '0 B';
@@ -9,25 +9,51 @@ export function formatBytes(bytes) {
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(2))} ${sizes[i]}`;
 }
 
+function extensionOf(filename) {
+  const dot = filename.lastIndexOf('.');
+  return dot >= 0 ? filename.slice(dot).toLowerCase() : '';
+}
+
 export default function FileDropzone({
   accept = '.pdf',
   multiple = false,
   maxSizeLabel = '10 MB',
+  maxSizeBytes,
   supportedLabel = 'PDF',
-  files,
+  files = [],
   onFilesChange,
 }) {
   const inputRef = useRef(null);
   const [dragging, setDragging] = useState(false);
+  const [error, setError] = useState('');
+
+  const parsedLimit = Number.parseFloat(maxSizeLabel) * 1024 * 1024;
+  const fileLimit = Number.isFinite(maxSizeBytes) ? maxSizeBytes : parsedLimit;
+  const allowedExtensions = accept
+    .split(',')
+    .map((item) => item.trim().toLowerCase())
+    .filter((item) => item.startsWith('.'));
 
   function handleAddFiles(fileList) {
     const incoming = Array.from(fileList || []);
     if (!incoming.length) return;
-    if (multiple) {
-      onFilesChange([...files, ...incoming]);
-    } else {
-      onFilesChange([incoming[0]]);
+
+    const invalidType = incoming.find((file) =>
+      allowedExtensions.length > 0 && !allowedExtensions.includes(extensionOf(file.name))
+    );
+    if (invalidType) {
+      setError(`“${invalidType.name}” is not a supported file type. Please select ${supportedLabel} only.`);
+      return;
     }
+
+    const oversized = incoming.find((file) => file.size > fileLimit);
+    if (oversized) {
+      setError(`“${oversized.name}” is larger than the ${maxSizeLabel} file limit.`);
+      return;
+    }
+
+    setError('');
+    onFilesChange(multiple ? [...files, ...incoming] : [incoming[0]]);
   }
 
   function handleDrop(e) {
@@ -37,11 +63,12 @@ export default function FileDropzone({
   }
 
   function removeFile(index) {
+    setError('');
     onFilesChange(files.filter((_, i) => i !== index));
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       <div
         onDragOver={(e) => {
           e.preventDefault();
@@ -49,7 +76,7 @@ export default function FileDropzone({
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={handleDrop}
-        className={`border-2 border-dashed rounded-xl p-8 text-center transition-colors ${
+        className={`border-2 border-dashed rounded-xl p-6 sm:p-8 text-center transition-colors ${
           dragging ? 'border-navy bg-navy/5' : 'border-line bg-surface'
         }`}
       >
@@ -58,7 +85,7 @@ export default function FileDropzone({
           Drag and drop your {supportedLabel} {multiple ? 'files' : 'file'} here
         </p>
         <p className="text-xs text-muted mb-4">
-          Supported: {supportedLabel} • Max size: {maxSizeLabel}
+          Supported: {supportedLabel} • Max size: {maxSizeLabel} per file
         </p>
         <input
           ref={inputRef}
@@ -66,6 +93,7 @@ export default function FileDropzone({
           accept={accept}
           multiple={multiple}
           className="hidden"
+          aria-label={`Choose ${supportedLabel} file`}
           onChange={(e) => {
             handleAddFiles(e.target.files);
             e.target.value = '';
@@ -74,18 +102,25 @@ export default function FileDropzone({
         <button
           type="button"
           onClick={() => inputRef.current?.click()}
-          className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors"
+          className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2"
         >
           Browse Files
         </button>
       </div>
 
+      {error && (
+        <div role="alert" className="flex items-start gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+          <span>{error}</span>
+        </div>
+      )}
+
       {files.length > 0 && (
         <ul className="space-y-2">
           {files.map((f, idx) => (
             <li
-              key={`${f.name}-${idx}`}
-              className="flex items-center justify-between bg-surface border border-line rounded-lg px-4 py-2.5 text-sm"
+              key={`${f.name}-${f.lastModified}-${idx}`}
+              className="flex items-center justify-between gap-3 bg-surface border border-line rounded-lg px-3 sm:px-4 py-2.5 text-sm"
             >
               <div className="flex items-center gap-3 min-w-0">
                 <FileIcon className="w-4 h-4 text-navy shrink-0" />
@@ -95,8 +130,8 @@ export default function FileDropzone({
               <button
                 type="button"
                 onClick={() => removeFile(idx)}
-                className="p-1 text-muted hover:text-red-600"
-                aria-label="Remove file"
+                className="p-1 text-muted hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded"
+                aria-label={`Remove ${f.name}`}
               >
                 <X className="w-4 h-4" />
               </button>
