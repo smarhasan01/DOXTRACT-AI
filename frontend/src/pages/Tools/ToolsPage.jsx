@@ -89,7 +89,7 @@ export default function ToolsPage() {
                 {group.tools.map((tool) => (
                   <Link key={tool.id} to={tool.route}
                     aria-label={`${tool.name}, ${tool.status === 'implemented' ? 'available now' : 'coming soon, preview only'}`}
-                    className="bg-surface border border-line rounded-xl p-4 flex flex-col justify-between hover:border-navy/50 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">
+                    className="card-hover bg-surface border border-line rounded-xl p-4 flex flex-col justify-between hover:border-navy/50 hover:shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-2">
                         <span className="text-[11px] font-mono text-muted">{tool.id}</span>
