@@ -26,89 +26,74 @@ export default function PublicLayout() {
             <span>Doxtract AI</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className={`transition-colors ${
-                  location.pathname === link.to ? 'text-navy font-semibold' : 'text-muted hover:text-ink'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 text-sm font-medium">
+            {navLinks.map((link) => {
+              const active = location.pathname === link.to;
+              return (
+                <Link key={link.to} to={link.to} aria-current={active ? 'page' : undefined}
+                  className={`transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded-sm ${
+                    active ? 'text-navy font-semibold' : 'text-muted hover:text-ink'
+                  }`}>
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
             {user ? (
-              <Link
-                to="/dashboard"
-                className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors"
-              >
+              <Link to="/dashboard" className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium hover:bg-navy/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">
                 Dashboard
               </Link>
             ) : (
               <>
-                <Link to="/login" className="px-3 py-2 text-sm font-medium text-ink hover:text-navy">
+                <Link to="/login" className="px-3 py-2 text-sm font-medium text-ink hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy rounded-md">
                   Login
                 </Link>
-                <Link
-                  to="/register"
-                  className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 active:scale-[0.98] transition-all"
-                >
-                  Get Started
+                <Link to="/register" className="px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium shadow-sm hover:bg-navy/90 active:scale-[0.98] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2">
+                  Get Started Free
                 </Link>
               </>
             )}
           </div>
 
-          <button
-            type="button"
-            className="md:hidden p-2 text-ink"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle navigation"
-          >
+          <button type="button" className="md:hidden p-2 text-ink rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-public-navigation">
             {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
 
         {mobileOpen && (
-          <div className="md:hidden border-t border-line bg-surface px-4 py-4 space-y-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setMobileOpen(false)}
-                className="block py-1.5 text-sm font-medium text-ink hover:text-navy"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <div id="mobile-public-navigation" className="md:hidden border-t border-line bg-surface px-4 py-4 space-y-3">
+            <nav aria-label="Mobile main navigation">
+              {navLinks.map((link) => {
+                const active = location.pathname === link.to;
+                return (
+                  <Link key={link.to} to={link.to} onClick={() => setMobileOpen(false)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`block py-2 text-sm font-medium rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy ${
+                      active ? 'text-navy' : 'text-ink hover:text-navy'
+                    }`}>
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
             <div className="pt-2 border-t border-line flex flex-col gap-2">
               {user ? (
-                <Link
-                  to="/dashboard"
-                  onClick={() => setMobileOpen(false)}
-                  className="w-full text-center px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium"
-                >
+                <Link to="/dashboard" onClick={() => setMobileOpen(false)} className="w-full text-center px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium">
                   Dashboard
                 </Link>
               ) : (
                 <>
-                  <Link
-                    to="/login"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full text-center px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink"
-                  >
+                  <Link to="/login" onClick={() => setMobileOpen(false)} className="w-full text-center px-4 py-2 rounded-lg border border-line text-sm font-medium text-ink">
                     Login
                   </Link>
-                  <Link
-                    to="/register"
-                    onClick={() => setMobileOpen(false)}
-                    className="w-full text-center px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium"
-                  >
-                    Get Started
+                  <Link to="/register" onClick={() => setMobileOpen(false)} className="w-full text-center px-4 py-2 rounded-lg bg-navy text-white text-sm font-medium">
+                    Get Started Free
                   </Link>
                 </>
               )}
@@ -127,12 +112,12 @@ export default function PublicLayout() {
             <FileText className="w-4 h-4 text-navy" />
             <span>Doxtract AI — Your Documents. Smarter, Simpler, Faster.</span>
           </div>
-          <div className="flex items-center gap-6">
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link to="/tools" className="hover:text-ink">Tools</Link>
             <Link to="/ai" className="hover:text-ink">AI Assistant</Link>
             <Link to="/pricing" className="hover:text-ink">Pricing</Link>
             <Link to="/architecture" className="hover:text-ink">Architecture</Link>
-          </div>
+          </nav>
         </div>
       </footer>
     </div>
