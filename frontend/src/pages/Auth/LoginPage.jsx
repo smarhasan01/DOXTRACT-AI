@@ -17,7 +17,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(email, password);
-      navigate('/dashboard');
+      navigate('/', { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {
