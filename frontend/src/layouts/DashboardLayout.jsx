@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   FileText,
+  House,
   LayoutDashboard,
   Wrench,
   Sparkles,
@@ -22,6 +23,7 @@ export default function DashboardLayout() {
   const navigate = useNavigate();
 
   const items = [
+    { to: '/', label: 'Home', icon: House },
     { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
     { to: '/tools', label: 'Tools', icon: Wrench },
     { to: '/ai', label: 'AI Assistant', icon: Sparkles },
@@ -49,7 +51,7 @@ export default function DashboardLayout() {
 
   return (
     <div className="min-h-screen flex bg-canvas">
-      <aside className="hidden lg:flex lg:flex-col w-60 bg-surface border-r border-line shrink-0">
+      <aside className="hidden lg:flex lg:flex-col fixed inset-y-0 left-0 z-40 w-60 h-screen bg-surface border-r border-line shrink-0">
         <div className="h-16 px-5 flex items-center border-b border-line">
           <Link to="/" className="flex items-center gap-2 font-semibold text-navy text-lg">
             <FileText className="w-6 h-6 text-navy" />
@@ -57,7 +59,7 @@ export default function DashboardLayout() {
           </Link>
         </div>
 
-        <nav aria-label="Dashboard navigation" className="flex-1 p-3 space-y-1">
+        <nav aria-label="Dashboard navigation" className="flex-1 min-h-0 overflow-y-auto p-3 space-y-1">
           {items.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.to);
@@ -78,7 +80,7 @@ export default function DashboardLayout() {
         </div>
       </aside>
 
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 lg:ml-60">
         <header className="lg:hidden h-14 bg-surface border-b border-line px-4 flex items-center justify-between sticky top-0 z-30">
           <Link to="/" className="flex items-center gap-2 font-semibold text-navy">
             <FileText className="w-5 h-5" />
