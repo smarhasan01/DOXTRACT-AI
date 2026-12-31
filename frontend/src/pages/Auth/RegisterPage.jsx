@@ -24,7 +24,7 @@ export default function RegisterPage() {
     setLoading(true);
     try {
       await register(name, email, password);
-      navigate('/', { replace: true });
+      window.location.replace('/');
     } catch (err) {
       setError(err.message);
     } finally {
