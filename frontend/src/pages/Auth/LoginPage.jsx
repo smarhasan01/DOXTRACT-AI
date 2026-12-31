@@ -17,7 +17,7 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(email, password);
-      navigate('/', { replace: true });
+      window.location.replace('/');
     } catch (err) {
       setError(err.message);
     } finally {
