@@ -30,7 +30,9 @@ export default function App() {
 
     const selector = [
       '.card-hover',
-      'article[class*="rounded"]',
+      'main section',
+      'main article',
+      'main [data-reveal]',
       '[class*="rounded-xl"][class*="border"][class*="p-"]',
       '[class*="rounded-2xl"][class*="border"][class*="p-"]',
     ].join(',');
@@ -42,7 +44,7 @@ export default function App() {
       if (root instanceof Element && root.matches(selector)) candidates.push(root);
       if (root.querySelectorAll) candidates.push(...root.querySelectorAll(selector));
 
-      candidates.forEach((element) => {
+      candidates.forEach((element, index) => {
         if (
           element.dataset.scrollReveal ||
           element.closest('header, nav, footer') ||
@@ -50,6 +52,7 @@ export default function App() {
         ) return;
 
         element.dataset.scrollReveal = 'true';
+        element.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 75}ms`);
         if (revealObserver) {
           revealObserver.observe(element);
         } else {
@@ -63,7 +66,7 @@ export default function App() {
         entries.forEach((entry) => {
           entry.target.classList.toggle('scroll-reveal-visible', entry.isIntersecting);
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      }, { threshold: 0.08, rootMargin: '0px 0px -55px 0px' });
     }
 
     revealCandidates(document.body);
