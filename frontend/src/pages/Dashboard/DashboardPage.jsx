@@ -20,38 +20,54 @@ export default function DashboardPage() {
 
     async function load() {
       setLoading(true);
-      const results = await Promise.allSettled([
-        api.get('/usage'),
-        api.get('/documents'),
-        api.get('/history?limit=5'),
-      ]);
+      try {
+        const results = await Promise.allSettled([
+          api.get('/usage'),
+          api.get('/documents'),
+          api.get('/history?limit=5'),
+        ]);
 
-      if (!active) return;
+        if (!active) return;
 
-      const [usageResult, documentsResult, historyResult] = results;
+        const [usageResult, documentsResult, historyResult] = results;
 
-      if (usageResult.status === 'fulfilled') {
-        setUsage(usageResult.value.data.data);
-        setUsageError(false);
-      } else {
-        setUsageError(true);
+        if (usageResult.status === 'fulfilled') {
+          const payload = usageResult.value?.data?.data ?? usageResult.value?.data ?? {};
+          setUsage(payload && typeof payload === 'object' ? payload : {});
+          setUsageError(false);
+        } else {
+          setUsage({});
+          setUsageError(true);
+        }
+
+        if (documentsResult.status === 'fulfilled') {
+          const payload = documentsResult.value?.data?.data ?? documentsResult.value?.data ?? {};
+          const documents = Array.isArray(payload) ? payload : (payload?.documents ?? payload?.items ?? []);
+          setRecentDocs(Array.isArray(documents) ? documents.slice(0, 5) : []);
+          setDocumentsError(false);
+        } else {
+          setRecentDocs([]);
+          setDocumentsError(true);
+        }
+
+        if (historyResult.status === 'fulfilled') {
+          const payload = historyResult.value?.data?.data ?? historyResult.value?.data ?? {};
+          const items = Array.isArray(payload) ? payload : (payload?.items ?? payload?.history ?? []);
+          setRecentHistory(Array.isArray(items) ? items.slice(0, 5) : []);
+          setHistoryError(false);
+        } else {
+          setRecentHistory([]);
+          setHistoryError(true);
+        }
+      } catch {
+        if (active) {
+          setUsageError(true);
+          setDocumentsError(true);
+          setHistoryError(true);
+        }
+      } finally {
+        if (active) setLoading(false);
       }
-
-      if (documentsResult.status === 'fulfilled') {
-        setRecentDocs((documentsResult.value.data.data.documents || []).slice(0, 5));
-        setDocumentsError(false);
-      } else {
-        setDocumentsError(true);
-      }
-
-      if (historyResult.status === 'fulfilled') {
-        setRecentHistory(historyResult.value.data.data.items || []);
-        setHistoryError(false);
-      } else {
-        setHistoryError(true);
-      }
-
-      setLoading(false);
     }
 
     load();
@@ -72,7 +88,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-navy">Welcome, {user?.name}</h1>
+          <h1 className="text-2xl font-bold text-navy">Welcome, {user?.name || user?.fullName || user?.email || 'there'}</h1>
           <p className="text-sm text-muted mt-1">Here is your document activity and daily usage.</p>
         </div>
         <button type="button" onClick={retry} className="inline-flex items-center gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-sm font-medium text-ink hover:bg-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy">
@@ -90,7 +106,7 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="card-hover bg-surface border border-line rounded-xl p-4">
           <p className="text-xs text-muted">Current Plan</p>
-          <p className="text-lg font-semibold text-navy capitalize mt-1">{usage?.plan || user?.plan || '—'}</p>
+          <p className="text-lg font-semibold text-navy capitalize mt-1">{usage?.plan || user?.plan || 'Free'}</p>
         </div>
         <div className="card-hover bg-surface border border-line rounded-xl p-4">
           <p className="text-xs text-muted">Tool Operations Today</p>
@@ -134,7 +150,7 @@ export default function DashboardPage() {
           {documentsError ? (
             <div className="flex items-center gap-2 text-xs text-red-700"><AlertCircle className="w-4 h-4" /> Documents could not be loaded. <button type="button" onClick={retry} className="font-semibold underline">Retry</button></div>
           ) : recentDocs.length === 0 ? (
-            <p className="text-xs text-muted">No documents uploaded yet.</p>
+            <p className="text-xs text-muted">No documents uploaded yet. Your processed files will appear here.</p>
           ) : (
             <ul className="divide-y divide-line text-sm">
               {recentDocs.map((d) => (
@@ -157,7 +173,7 @@ export default function DashboardPage() {
           {historyError ? (
             <div className="flex items-center gap-2 text-xs text-red-700"><AlertCircle className="w-4 h-4" /> Activity could not be loaded. <button type="button" onClick={retry} className="font-semibold underline">Retry</button></div>
           ) : recentHistory.length === 0 ? (
-            <p className="text-xs text-muted">No processing activity yet.</p>
+            <p className="text-xs text-muted">No processing activity yet. Your recent tool activity will appear here.</p>
           ) : (
             <ul className="divide-y divide-line text-sm">
               {recentHistory.map((h) => (
